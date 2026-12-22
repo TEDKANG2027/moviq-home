@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moviq · 현장에서 검증된 물류 운영 AI | Logistics Operating Platform</title>
+<meta name="claude:search" content="moviq 물류 운영 플랫폼 홍보 홈페이지. 한국어, 영어, 중국어로 전환해 볼 수 있고 AI 배차 시연 영상, 똑똑콜 통화 예시, 모빅비서 차량 화면 예시가 들어 있다. 검은 첫 화면과 짙은 남색과 인디고 블루 톤의 3D 창고 배경이 있는 랜딩 페이지.">
+<meta name="description" content="설치배송·창고·택배 현장에서 만든 물류 운영 시스템. 필요한 기능만 조립하고, 회사마다 다른 규칙은 설정과 AI로 맞춥니다.">
+<meta property="og:title" content="moviq · 현장에서 검증된 물류 운영 AI">
+<meta property="og:description" content="물류는 회사마다 다릅니다. 시스템까지 매번 새로 지을 필요는 없습니다.">
+<meta property="og:image" content="poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F2EE;--ink:#141414;--mute:#6A6862;--body:#3A3935;--rule:#CFCCC3;--or:#FF4F12;--dm:#9C9A93;--dr:#3A3936;--dt:#EDEBE5;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.serif{font-family:"Noto Serif KR",serif;font-weight:700;letter-spacing:-.03em}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+nav{position:sticky;top:0;z-index:20;background:rgba(243,242,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:20px;letter-spacing:-.02em}
+.logo i{width:14px;height:14px;background:var(--or);display:block}
+.logo small{font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;color:var(--mute);font-weight:400;letter-spacing:0}
+.links{display:flex;align-items:center;gap:clamp(14px,2.6vw,36px);font-size:14px}
+.links a{text-decoration:none}.links a:hover{color:var(--or)}
+.links .cta{background:var(--ink);color:#fff;padding:10px 18px;font-weight:500}.links .cta:hover{background:var(--or);color:var(--ink)}
+@media(max-width:760px){.links a:not(.cta){display:none}.logo small{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(40px,5vw,72px)}
+.kicker{color:var(--or);font-weight:500;font-size:14px;margin-bottom:28px}
+h1{font-size:clamp(38px,5.6vw,80px);line-height:1.17}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--body);max-width:640px;margin-top:30px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:26px;margin-top:36px}
+.btn{display:inline-flex;gap:12px;align-items:center;background:var(--or);color:var(--ink);text-decoration:none;font-weight:600;padding:16px 26px;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:#fff;color:var(--ink)}
+.tl{font-weight:500}
+.meta{border-left:1px solid var(--ink);padding-left:24px;align-self:start}
+.meta div{padding:17px 0;border-bottom:1px solid var(--rule)}.meta div:last-child{border:0}
+.meta span{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--mute)}
+.meta b{font-weight:500}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px}.meta{border-left:0;border-top:1px solid var(--ink);padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}}
+.fig{padding-bottom:clamp(56px,7vw,104px)}
+.figcap{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.figcap .mono{white-space:nowrap;letter-spacing:.06em;font-size:12px}
+video{display:block;width:100%;height:auto;border:1px solid var(--ink);background:#fff}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ink)}
+.steps4 div{padding:18px 18px 20px 0;font-size:14px;color:var(--body)}
+.steps4 div+div{border-left:1px solid var(--rule);padding-left:18px}
+.steps4 b{display:block;color:var(--ink);font-size:15px;font-weight:600}.steps4 span{color:var(--or);font-family:"IBM Plex Mono",monospace;font-size:12px}
+@media(max-width:760px){.steps4{grid-template-columns:1fr 1fr}.steps4 div:nth-child(3){border-left:0;padding-left:0}.steps4 div:nth-child(n+3){border-top:1px solid var(--rule)}}
+section.s{padding:0 0 clamp(64px,8vw,112px)}
+.top{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding:14px 0 clamp(36px,5vw,64px);font-size:13px;color:var(--mute);font-weight:500}
+.top .mono{font-weight:400;letter-spacing:.06em;font-size:12px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+h2{font-size:clamp(28px,3.2vw,46px);line-height:1.3}
+.sub{color:var(--body);margin-top:20px;max-width:440px}
+.rows>div{display:grid;grid-template-columns:52px minmax(120px,240px) 1fr;gap:8px 16px;align-items:baseline;padding:19px 0;border-bottom:1px solid var(--rule)}
+.rows>div:first-child{border-top:1px solid var(--rule)}
+.rows .n{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mute)}
+.rows b{font-size:clamp(17px,1.5vw,20px);font-weight:600}.rows p{color:var(--body);font-size:15.5px}
+@media(max-width:600px){.rows>div{grid-template-columns:36px 1fr}.rows p{grid-column:2}}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.cols>div{padding:0 28px}.cols>div:first-child{padding-left:0}.cols>div+div{border-left:1px solid var(--rule)}
+.cols .t{color:var(--or);font-weight:500;font-size:13px}.cols h3{font-size:21px;font-weight:600;line-height:1.4;margin:12px 0}.cols p{font-size:15px;color:var(--body)}.cols small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.cols>div{padding:22px 0!important;border-left:0!important;border-top:1px solid var(--rule)}}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.vs>div{padding:26px 28px}.vs>div+div{border-left:1px solid var(--ink)}
+.vs span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute)}.vs h3{font-size:20px;font-weight:600;margin:8px 0 10px;line-height:1.4}.vs p{font-size:15px;color:var(--body)}
+.vsans{background:var(--ink);color:#fff;padding:22px 28px;font-size:17px;font-weight:500}
+.vsans em{font-style:normal;color:var(--or)}
+@media(max-width:600px){.vs{grid-template-columns:1fr}.vs>div+div{border-left:0;border-top:1px solid var(--ink)}}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.nums div{padding:34px 20px 34px 28px;border-left:1px solid var(--ink)}.nums div:nth-child(4n+1){border-left:0;padding-left:0}
+.nums div:nth-child(n+5){border-top:1px solid var(--rule)}
+.nums b{display:block;font-family:"Noto Serif KR",serif;font-size:clamp(40px,5vw,68px);line-height:1.1;letter-spacing:-.04em}
+.nums span{display:block;font-weight:600;margin-top:10px}.nums small{color:var(--mute);font-size:13px;line-height:1.5;display:block}
+@media(max-width:760px){.nums{grid-template-columns:1fr 1fr}.nums div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}.nums div:nth-child(-n+2){border-top:0}.nums div:nth-child(even){border-left:1px solid var(--rule);padding-left:20px}}
+.dark{background:var(--ink);color:var(--dt)}
+.dark .top{border-color:var(--dr);color:var(--dm)}
+.dark .sub{color:var(--dm)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;font-size:12px;color:var(--dm);padding:0 16px 12px 0;border-bottom:1px solid var(--dr)}
+td{padding:18px 16px 18px 0;border-bottom:1px solid var(--dr);vertical-align:top;color:var(--dm)}
+td:first-child{color:var(--dt);font-weight:600;white-space:nowrap}td:last-child{color:var(--or)}
+@media(max-width:600px){th:last-child,td:last-child{display:none}}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.tools div{padding:22px 20px 24px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transition:background .15s}
+.tools div:hover{background:#fff}
+.tools .mono{font-size:12px;color:var(--mute)}.tools b{display:block;font-weight:600;font-size:17px;margin:6px 0 4px}.tools p{font-size:14px;color:var(--body);line-height:1.55}
+@media(max-width:900px){.tools{grid-template-columns:1fr 1fr}}
+.ai4{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
+.ai4 div{padding:26px 28px 30px 0;border-bottom:1px solid var(--rule)}.ai4 div:nth-child(even){padding-left:28px;border-left:1px solid var(--rule)}
+.ai4 span{font-size:13px;color:var(--or);font-weight:500}.ai4 h3{font-size:20px;font-weight:600;margin:6px 0 8px;line-height:1.4}.ai4 p{font-size:15px;color:var(--body)}
+@media(max-width:600px){.ai4{grid-template-columns:1fr}.ai4 div:nth-child(even){padding-left:0;border-left:0}}
+.cta{background:var(--or);padding:clamp(56px,8vw,104px) 0}
+.cta .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:36px}
+.cta h2{font-size:clamp(30px,4vw,54px);max-width:800px}.cta p{font-size:18px;margin-top:16px;max-width:620px}
+.cta .r{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+footer{background:var(--ink);color:var(--dm);font-size:13px;padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer .logo{color:var(--dt);font-size:17px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+header#top{background:var(--ink);color:var(--dt);overflow:hidden}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center;gap:48px!important}
+.hero .lede{color:#B9B6AE}.hero .tl{color:var(--dt)}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--or);margin-bottom:26px;text-transform:uppercase}
+h1{font-size:clamp(31px,3.35vw,52px)!important;line-height:1.22!important}
+h1 em{font-style:normal;color:var(--or)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:22px;border-top:1px solid var(--dr);font-size:13.5px;color:var(--dm)}
+.facts b{color:var(--dt);font-weight:500;font-family:"IBM Plex Mono",monospace;margin-right:6px}
+.stage{position:relative;aspect-ratio:10/8.2;min-width:0}
+.win{background:#fff;border-radius:10px;overflow:hidden;color:var(--ink);font-size:11px;line-height:1.4;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.win .bar{height:28px;background:#E9E7E0;display:flex;align-items:center;gap:6px;padding:0 12px;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--mute)}
+.win .bar i{width:8px;height:8px;border-radius:50%;background:#C9C6BC}.win .bar span{margin-left:10px}
+.dash{display:grid;grid-template-columns:104px 1fr;min-height:0}
+.dash aside{background:#F6F5F1;padding:12px 10px;border-right:1px solid #E4E1D9}
+.dash aside b{display:flex;gap:6px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;margin-bottom:12px}.dash aside b i{width:8px;height:8px;background:var(--or)}
+.dash aside p{padding:5px 8px;color:var(--mute)}.dash aside p.on{background:var(--ink);color:#fff}
+.dash main{padding:14px 16px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kp div{border:1px solid #E4E1D9;padding:8px 10px}.kp span{color:var(--mute);font-size:10px;display:block}.kp b{font-family:"Noto Serif KR",serif;font-size:19px;letter-spacing:-.03em}
+.kp div.hot{background:var(--or);border-color:var(--or)}.kp div.hot span{color:var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:64px;border-bottom:1px solid var(--ink);margin-bottom:12px}
+.bars i{flex:1;background:#D9D6CC}.bars i.o{background:var(--or)}.bars i.k{background:var(--ink)}
+.tb div{display:grid;grid-template-columns:1.2fr 1fr 1fr .9fr;gap:8px;padding:6px 0;border-bottom:1px solid #ECE9E2;align-items:center}
+.tb div:first-child{color:var(--mute);font-size:10px}
+.tag{display:inline-block;font-style:normal;border:1px solid var(--ink);padding:1px 6px;font-size:10px;white-space:nowrap}.tag.o{border-color:var(--or);color:var(--or)}.tag.f{background:var(--ink);color:#fff}
+.stage .w1{position:absolute;left:0;top:4%;width:86%}
+.stage .ph{position:absolute;right:0;bottom:0;width:31%}
+.stage .car{position:absolute;left:6%;bottom:2%;width:52%}
+.ph{background:#0B0B0B;border-radius:26px;padding:8px;box-shadow:0 40px 70px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12)}
+.ph .scr{background:#fff;border-radius:19px;color:var(--ink);padding:14px 12px 12px;font-size:11px;line-height:1.45}
+.ph .hd{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--mute);margin-bottom:8px}
+.ph .who{font-weight:600;font-size:13px}.ph .who small{display:block;font-weight:400;color:var(--mute);font-size:10.5px}
+.wave{display:flex;align-items:center;gap:3px;height:26px;margin:10px 0}
+.wave i{flex:1;background:var(--or);border-radius:2px;height:30%;animation:wv 1.1s ease-in-out infinite}
+.wave i:nth-child(3n){animation-delay:-.3s}.wave i:nth-child(3n+1){animation-delay:-.6s}.wave i:nth-child(4n){animation-delay:-.9s}
+@keyframes wv{50%{height:100%}}
+.bb{padding:7px 9px;margin-top:6px;border-radius:10px;max-width:92%}
+.bb.a{background:#F1EFE9}.bb.c{background:var(--ink);color:#fff;margin-left:auto}
+.bb small{display:block;font-family:"IBM Plex Mono",monospace;font-size:9px;opacity:.6}
+.res{margin-top:9px;border:1px solid var(--or);padding:8px 9px;font-size:10.5px}.res b{color:var(--or);display:block;font-size:10px;font-family:"IBM Plex Mono",monospace;letter-spacing:.06em}
+.car{background:linear-gradient(180deg,#191B1E,#0D0E10);border-radius:16px;padding:12px 14px;color:#EDEBE5;font-size:11px;line-height:1.45;box-shadow:0 40px 70px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.14)}
+.car .hd{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:10px;color:#8D8A83;margin-bottom:10px}
+.car .g{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.car .nx{border:1px solid #2E3034;border-radius:10px;padding:10px 12px}
+.car .nx span{color:#8D8A83;font-size:10px}.car .nx b{display:block;font-size:15px;font-weight:600;margin:2px 0}.car .eta{font-family:"Noto Serif KR",serif;font-size:26px!important;letter-spacing:-.03em;color:#fff!important}
+.car .al{background:var(--or);color:var(--ink);border-radius:10px;padding:10px 12px}.car .al b{display:block;font-size:12.5px}
+.car .al u{display:inline-block;text-decoration:none;background:var(--ink);color:#fff;padding:3px 10px;border-radius:99px;margin-top:6px;font-size:10px}
+@media(max-width:900px){.hero{grid-template-columns:1fr!important}.stage{aspect-ratio:10/9}}
+@media(max-width:520px){.stage{aspect-ratio:10/12.5}.stage .car{display:none}.stage .w1{width:100%;top:0}.stage .ph{width:46%}.kp{grid-template-columns:1fr 1fr}.dash{grid-template-columns:1fr}.dash aside{display:none}}
+.tick{background:var(--or);color:var(--ink);overflow:hidden;border-bottom:1px solid var(--ink)}
+.tick div{display:flex;gap:44px;white-space:nowrap;padding:13px 0;font-family:"IBM Plex Mono",monospace;font-size:13px;width:max-content;animation:tk 48s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.suite{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);margin-top:clamp(28px,4vw,48px)}
+.suite a{display:block;text-decoration:none;padding:26px 24px 28px;border-left:1px solid var(--ink);transition:background .15s,color .15s}
+.suite a:first-child{border-left:0}.suite a:hover{background:var(--ink);color:#fff}.suite a:hover p{color:#B9B6AE}
+.suite .mono{font-size:11px;letter-spacing:.1em;color:var(--or)}.suite h3{font-size:22px;font-weight:600;margin:10px 0 8px;line-height:1.35}.suite p{font-size:14.5px;color:var(--body)}
+.suite i{display:block;font-style:normal;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+@media(max-width:900px){.suite{grid-template-columns:1fr 1fr}.suite a:nth-child(3){border-left:0}.suite a:nth-child(n+3){border-top:1px solid var(--ink)}}
+@media(max-width:560px){.suite{grid-template-columns:1fr}.suite a{border-left:0;border-top:1px solid var(--ink)}.suite a:first-child{border-top:0}}
+.pb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.pb.r{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.pb.v{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+@media(max-width:900px){.pb,.pb.r,.pb.v{grid-template-columns:1fr}.pb.r .vis{order:2}}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;border:1px solid currentColor;padding:4px 10px;margin-bottom:20px;color:var(--or)}
+.pts{margin-top:26px;border-top:1px solid var(--rule)}
+.pts div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.pts b{font-weight:600}.pts span{color:var(--body)}
+.dark .pts,.dark .pts div,.band.k .pts,.band.k .pts div{border-color:var(--dr)}.band.k .pts span,.band.k .sub{color:var(--dm)}
+@media(max-width:520px){.pts div{grid-template-columns:1fr;gap:2px}}
+.cap{font-size:12px;color:var(--mute);margin-top:10px}
+.band{background:#E9E7E0;padding:clamp(56px,7vw,96px) 0;margin-bottom:clamp(64px,8vw,112px)}
+.band.k{background:var(--ink);color:var(--dt)}
+.band .sub,.pb .sub{max-width:520px}
+.vis{min-width:0}
+.vis .ph{width:min(340px,82%);margin:0 auto}.vis .ph .scr{font-size:13px;padding:18px 16px 16px}.vis .ph .who{font-size:15px}.vis .ph .hd,.vis .bb small{font-size:10.5px}.vis .res{font-size:12.5px}
+.vis .car{font-size:13px;padding:18px 20px;border-radius:22px}.vis .car .eta{font-size:40px!important}.vis .car .nx b{font-size:18px}.vis .car .al b{font-size:15px}.vis .car .al u{font-size:12px;padding:5px 14px}.vis .car .nx span{font-size:12px}
+.vis .car .hd{font-size:11px}.car .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.car .row3 div{border:1px solid #2E3034;border-radius:10px;padding:9px 12px;font-size:11.5px;color:#8D8A83}.car .row3 b{display:block;color:#fff;font-size:15px;font-weight:500}
+@media(max-width:520px){.vis .car .g{grid-template-columns:1fr}}
+.award{display:flex;gap:16px;align-items:center;border:1px solid var(--dr);padding:16px 20px;margin-bottom:26px;max-width:460px}
+.award b{font-family:"Noto Serif KR",serif;font-size:28px;color:var(--or);line-height:1;white-space:nowrap}.award span{font-size:14px;color:var(--dt);line-height:1.5}.award small{display:block;color:var(--dm);font-size:12px}
+.lang{display:flex;gap:2px;font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--ink)}.lang a{padding:5px 8px;display:block!important}.lang a.on{background:var(--ink);color:#fff}
+@media(max-width:760px){.links .lang a{display:block!important}}
+</style>
+<style>.links .cta{white-space:nowrap}@media(max-width:420px){.links{gap:10px}.links .cta{padding:10px 12px}}</style><style>
+:root{--or:#0B6B4D;--or2:#58D4A6}
+.eyebrow,h1 em,.vsans em,.dark td:last-child,.band.k .pill,.award b{color:var(--or2)}
+h1{font-size:clamp(38px,4.6vw,72px)!important;line-height:1.15!important}h2{font-size:clamp(30px,3.6vw,52px)}.btn,.btn:hover,.links .cta:hover,.kp div.hot,.kp div.hot span,.car .al,.tick,section.cta,section.cta a.mono{color:#fff}
+.btn:hover{background:#0A5A41}.car .al u{background:#fff;color:var(--ink)}.btn.k{background:#fff;color:var(--ink)}.btn.k:hover{background:var(--ink);color:#fff}
+.tools div{padding:18px 20px}.tools b{margin:4px 0 0}
+</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+html[lang=en] h2{text-wrap:balance}html[lang=en] .tb div{font-size:10px}
+html[lang=zh-CN] body{word-break:normal;line-break:strict;font-family:"IBM Plex Sans KR","Noto Sans SC",system-ui,sans-serif}
+html[lang=zh-CN] .serif,html[lang=zh-CN] .nums b,html[lang=zh-CN] .kp b,html[lang=zh-CN] .award b{font-family:"Noto Serif SC","Noto Serif KR",serif!important}
+.lang a{cursor:pointer}
+
+nav .wrap>.lang{flex:none}.links{margin-left:auto}
+@media(max-width:760px){nav .wrap>.lang{order:2;margin-left:auto}.links{order:3;margin-left:0}}
+#app>[data-tab]:not([hidden]):not(nav){animation:none!important}
+#app>section.band+section.s,#app>header+section.s{padding-top:clamp(56px,7vw,96px)}
+#app>section.s+section.band{margin-top:0}
+.dd{position:relative;display:inline-block}.dd>button{font:inherit;font-size:14px;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;color:inherit;padding:6px 0}.dd>button::after{content:"▾";font-size:10px;margin-left:6px}
+.dd.act>button{border-color:var(--ink);font-weight:600}
+.dd-menu{position:absolute;top:100%;left:-18px;background:var(--paper);border:1px solid var(--ink);padding:6px 0;min-width:200px;display:none;flex-direction:column;z-index:40;box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex}
+.dd-menu a{padding:11px 18px!important;border:0!important;white-space:nowrap}.dd-menu a:hover,.dd-menu a.act{background:var(--ink);color:#fff!important}
+@media(max-width:760px){.dd,.dd-menu{display:contents}.dd>button{display:none}.dd-menu a{padding:6px 0!important}.dd-menu a:hover,.dd-menu a.act{background:none;color:var(--ink)!important}}
+h2{font-size:clamp(24px,2.7vw,40px)!important;line-height:1.38!important;max-width:1040px}
+.two{grid-template-columns:1fr!important;gap:clamp(24px,3vw,40px)!important}
+.pb h2{font-size:clamp(23px,2.3vw,33px)!important}.pb h2 br{display:none}
+.band .sub,.pb .sub{max-width:560px}
+section.cta h2{font-size:clamp(26px,3.2vw,46px)!important}
+:root{--or:#141414;--or2:#EDEBE5}
+header#top h1{color:#8E8C86}h1 em{color:#fff!important;font-style:normal}
+.btn{background:#EDEBE5!important;color:#141414!important}.btn:hover{background:#fff!important}
+.btn.k{background:#141414!important;color:#fff!important}.btn.k:hover{background:#000!important}
+.tick{background:#E9E7E0;color:#141414}
+section.cta{background:#E3E0D7;color:#141414}section.cta a.mono{color:#141414}
+.kp div.hot{background:#141414;border-color:#141414}.car .al{background:#EDEBE5;color:#141414}.car .al u{background:#141414;color:#fff}
+.links .cta:hover{background:#000;color:#fff}
+.dark td:last-child{color:#B9B6AE}.band.k .pill,.eyebrow,.award b{color:#EDEBE5}.suite a.mid .mono{color:#B9B6AE}
+.bld{margin-top:34px;max-width:720px}.bq{font-size:11px;letter-spacing:.24em;color:rgba(237,235,229,.6);margin-bottom:12px}
+.bchips{display:flex;flex-wrap:wrap;gap:8px}.bchips button{font:inherit;font-size:14px;color:#EDEBE5;background:rgba(237,235,229,.06);border:1px solid rgba(237,235,229,.35);padding:9px 16px;cursor:pointer;backdrop-filter:blur(6px);transition:background .15s,color .15s}
+.bchips button:hover{background:rgba(237,235,229,.16)}.bchips button.on{background:#EDEBE5;color:#141414;border-color:#EDEBE5}
+.bout{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;min-height:34px}.bout span{font-size:13px;color:#EDEBE5;border-bottom:1px solid rgba(237,235,229,.5);padding:4px 2px;margin-right:10px;animation:bin .45s both}
+@keyframes bin{from{opacity:0;transform:translateY(6px)}}
+.bres{font-size:11px;letter-spacing:.14em;color:rgba(237,235,229,.6);margin-top:12px}
+header#top .ctas{margin-top:30px}header#top .lede{margin-top:26px}
+header#top h1{font-size:clamp(44px,7.6vw,124px)!important}
+html[lang=en] header#top h1{font-size:clamp(40px,6.4vw,104px)!important}
+header#top{position:relative;min-height:min(100vh,940px);display:flex;align-items:flex-end;background:#050707}
+header#top .bg3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+header#top .bg3d.nofx{background:radial-gradient(120% 80% at 70% 30%,#2a2e2d 0%,#050606 60%)}
+header#top .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,7,.88) 0%,rgba(5,7,7,.45) 46%,rgba(5,7,7,0) 75%),linear-gradient(0deg,rgba(5,7,7,.9) 0%,rgba(5,7,7,0) 42%)}
+header#top .hero{position:relative;z-index:2;grid-template-columns:1fr!important;width:100%;padding-top:140px;padding-bottom:clamp(36px,5vw,64px)}
+header#top .stage{display:none}
+header#top h1{font-size:clamp(46px,8.4vw,136px)!important;line-height:1.04!important;letter-spacing:-.045em;font-weight:700}
+header#top .lede{max-width:520px;font-size:16.5px;margin-top:34px;color:#C9C6BD}
+header#top .eyebrow{letter-spacing:.32em;font-size:11px;margin-bottom:34px}
+header#top .facts{border-top-color:rgba(255,255,255,.16);max-width:760px}
+.side{position:absolute;right:calc(var(--pad) - 4px);top:50%;z-index:2;writing-mode:vertical-rl;transform:translateY(-50%);font-size:10.5px;letter-spacing:.42em;color:rgba(237,235,229,.55)}
+.edition{position:absolute;right:var(--pad);bottom:clamp(36px,5vw,64px);z-index:2;font-size:10.5px;letter-spacing:.3em;color:rgba(237,235,229,.55)}
+@media(max-width:760px){.side,.edition{display:none}header#top{min-height:86vh}}
+.c3d{display:block;width:100%;aspect-ratio:16/11;border-radius:4px;background:#050606;box-shadow:0 0 0 1px rgba(237,235,229,.2),0 40px 90px -50px rgba(237,235,229,.3)}
+.c3d.nofx{background:radial-gradient(90% 90% at 50% 40%,#2a2e2d,#050606)}
+.route{display:block;width:100%;padding:18px 24px 0}.route text{font:500 11px "IBM Plex Mono",monospace;fill:#6A6862;letter-spacing:.1em}
+#app>[data-tab]:not([hidden]):not(nav){animation:tabin .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tabin{from{opacity:0;transform:translateY(10px)}}
+.corebar{background:linear-gradient(100deg,#141414 0%,#141414 40%,#5a5a56 50%,#141414 60%,#141414 100%);background-size:260% 100%;animation:shim 5s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:-60% 0}}
+.suite.s3 a+a::before{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{box-shadow:0 0 0 6px rgba(20,20,20,.12)}}
+.suite a.mid{background:var(--ink);color:#fff}.suite a.mid p{color:#B9B6AE}.suite a.mid .mono{color:var(--or2)}
+.suite.s3 a{position:relative}.suite.s3 a+a::before{content:"→";position:absolute;left:-13px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);color:var(--ink);display:grid;place-items:center;font-size:13px;z-index:2}
+@media(max-width:900px){.suite.s3 a+a::before{content:"↓";left:50%;top:-13px;transform:translateX(-50%)}}
+.corebar{background:var(--or);color:#fff;padding:14px 20px;text-align:center;font-size:13px;letter-spacing:.04em;border:1px solid var(--ink);border-top:0}
+.ship{padding:22px 24px 26px}.ship b{display:block;font-size:15px;margin-bottom:14px}
+.ship div{display:grid;grid-template-columns:18px 1.1fr 1.6fr auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #ECE9E2;position:relative}
+.ship em{width:12px;height:12px;border-radius:50%;border:2px solid #C9C6BC;background:#fff}.ship .dn em{background:var(--ink);border-color:var(--ink)}.ship .now em{background:var(--or);border-color:var(--or);box-shadow:0 0 0 4px rgba(20,20,20,.14)}
+.ship span:nth-of-type(1){font-weight:600}.ship span:nth-of-type(2){color:var(--mute)}.ship u{text-decoration:none}
+.links{gap:clamp(12px,2vw,30px)!important}
+.suite.s3{grid-template-columns:repeat(3,1fr)}.suite.s3 h3{font-size:28px;font-family:"Noto Serif KR",serif}.suite.s3 a{padding:34px 30px 36px}
+@media(max-width:900px){.suite.s3{grid-template-columns:1fr}.suite.s3 a{border-left:0;border-top:1px solid var(--ink)}.suite.s3 a:first-child{border-top:0}}
+.win.big{font-size:13px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 0 0 1px var(--ink)}.win.big .kp b{font-size:24px}.win.big .kp span,.win.big .tb div:first-child,.win.big .tag{font-size:11px}.win.big .bars{height:90px}.win.big .dash{grid-template-columns:130px 1fr}.win.big .tb div:nth-child(n+7){display:none}
+@media(max-width:520px){.win.big{font-size:11px}.win.big .dash{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.links a[data-tab]{padding:6px 0;border-bottom:2px solid transparent}.links a[data-tab].act{border-color:var(--ink);color:var(--ink);font-weight:600}
+#app>section.s.tabtop{padding-top:clamp(40px,6vw,72px)}
+#app>section.band{margin-bottom:0}
+.two:has(>div:empty){grid-template-columns:1fr}
+@media(max-width:760px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:12px;gap:6px 16px}.links{width:100%;overflow-x:auto;gap:18px;padding-bottom:8px;scrollbar-width:none}.links a:not(.cta){display:block!important;white-space:nowrap}.links .cta{display:none}}
+:root{--ink:#0B1020;--paper:#F5F6FA;--or:#4453F5;--or2:#AAB4FF;--rule:#D3D7E4;--mute:#646B84;--dt:#EEF0FA;--dm:#9BA3BF;--dr:#262D4A}
+body{background:var(--paper);color:var(--ink)}
+.btn{background:var(--or)!important;color:#fff!important}.btn:hover{background:#5B69FF!important}
+.btn.k{background:#fff!important;color:#0B1020!important}.btn.k:hover{background:#E4E7FF!important}
+.tick{background:var(--or);color:#fff;border-color:var(--or)}
+section.cta{background:linear-gradient(115deg,#2A35B8 0%,#141B5C 55%,#0B1020 100%);color:#fff}section.cta a.mono{color:#fff}
+.kp div.hot{background:var(--or);border-color:var(--or)}.car .al{background:var(--or);color:#fff}.car .al u{background:#fff;color:#0B1020}
+.corebar{background:linear-gradient(100deg,#2A35B8 0%,#2A35B8 40%,#7D89FF 50%,#2A35B8 60%,#2A35B8 100%);background-size:260% 100%;border-color:#2A35B8}
+.links a[data-tab].act{border-color:var(--or);color:var(--or)}.dd.act>button{border-color:var(--or);color:var(--or)}
+.dark td:last-child{color:var(--or2)}.band.k .pill,.eyebrow,.award b{color:var(--or2)}.suite a.mid .mono{color:var(--or2)}.pill{color:var(--or)}
+.band{background:#E9ECF6}.band.k{background:var(--ink)}
+header#top{background:#070A18}header#top h1{color:#8B93BD}
+header#top .veil{background:linear-gradient(90deg,rgba(7,10,24,.9) 0%,rgba(7,10,24,.5) 46%,rgba(7,10,24,0) 75%),linear-gradient(0deg,rgba(7,10,24,.92) 0%,rgba(7,10,24,0) 42%)}
+header#top .bg3d.nofx{background:radial-gradient(120% 80% at 70% 30%,#232c78 0%,#070A18 60%)}
+.c3d{background:#070A18;box-shadow:0 0 0 1px rgba(170,180,255,.25),0 40px 90px -50px rgba(79,91,255,.7)}
+.win .bar{background:#E6E9F3}.dash aside{background:#F1F3F9}
+.bchips button.on{background:#fff;color:#0B1020;border-color:#fff}
+.suite.s3 a+a::before{color:var(--or);border-color:var(--or)}
+.nums b{color:var(--ink)}.rows .n{color:var(--or)!important}
+nav{background:rgba(245,246,250,.94)!important}.dd-menu{background:#fff}.links .cta{background:var(--ink);color:#fff}.links .cta:hover{background:var(--or)!important;color:#fff}.suite a.mid{background:var(--ink)}.lang a.on{background:var(--ink)}footer{background:#070A18}
+.btn{background:var(--or)!important;color:#fff!important}.btn.k{background:#fff!important;color:#0B1020!important}
+footer .wrap{flex-wrap:wrap}.corp{flex-basis:100%;font-size:12px;color:var(--dm);margin-top:16px;padding-top:16px;border-top:1px solid var(--dr)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div id="app"></div>
+<template id="t-ko">
+<nav><div class="wrap">
+ <a class="logo" href="#top"><i></i>moviq <small>물류 운영 AI</small></a>
+ <div class="links"><a href="#suite">제품</a><a href="#demo">AI 배차</a><a href="#call">똑똑콜</a><a href="#car">모빅비서</a><a href="#core">물류 코어</a><a href="#steps">도입</a><span class="lang"><a role="button" tabindex="0" data-l="ko">KO</a><a role="button" tabindex="0" data-l="en">EN</a><a role="button" tabindex="0" data-l="zh">中文</a></span><a class="cta" href="#contact">데모 일정 잡기</a></div>
+</div></nav>
+
+<header id="top"><div class="wrap hero">
+ <div>
+  <p class="eyebrow">Logistics Operating Platform · Vertical AI</p>
+  <h1 class="serif">물류 시스템 구축,<br>몇 달에서<br><em>3일로.</em></h1>
+  <p class="lede">moviq은 설치배송과 창고를 직접 운영해 온 팀이 만든 물류 운영 플랫폼입니다. 재고와 정산 같은 코어는 그대로 두고, 회사마다 다른 업무만 조립·설정·AI로 맞춥니다.</p>
+  <div class="ctas"><a class="btn" href="#contact">데모 일정 잡기 <span class="mono">→</span></a><a class="tl" href="#demo">AI 배차 시연 보기 (24초)</a></div>
+  <div class="facts"><span><b>52</b>modules</span><span><b>1,675</b>APIs</span><span><b>9,370</b>automated tests</span><span><b>3 days</b>to configure</span></div>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <div class="win w1"><div class="bar"><i></i><i></i><i></i><span>moviq · 운영 현황</span></div>
+   <div class="dash"><aside><b><i></i>moviq</b><p class="on">운영 현황</p><p>입고</p><p>재고</p><p>출고 웨이브</p><p>설치배송 배차</p><p>택배 운송장</p><p>정산</p><p>Open API</p></aside>
+   <main><div class="kp"><div><span>오늘 출고</span><b>1,284</b></div><div><span>입고 예정</span><b>36</b></div><div class="hot"><span>배차 대기</span><b>6</b></div><div><span>설치 완료</span><b>41</b></div></div>
+   <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:66%"></i><i style="height:58%"></i><i class="k" style="height:81%"></i><i style="height:72%"></i><i style="height:64%"></i><i class="o" style="height:94%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:43%"></i></div>
+   <div class="tb"><div><span>주문번호</span><span>품목</span><span>지역</span><span>상태</span></div><div><span class="mono">MV-2612-0418</span><span>안마의자 1</span><span>강서구</span><span><em class="tag o">배차 대기</em></span></div><div><span class="mono">MV-2612-0402</span><span>매트리스 1</span><span>부천시</span><span><em class="tag">상차 완료</em></span></div><div><span class="mono">MV-2612-0397</span><span>소파 3인 1</span><span>광명시</span><span><em class="tag f">배송출발</em></span></div><div><span class="mono">MV-2612-0385</span><span>식탁 세트 1</span><span>시흥시</span><span><em class="tag">설치 완료</em></span></div><div><span class="mono">MV-2612-0377</span><span>정수기 2</span><span>김포시</span><span><em class="tag">설치 완료</em></span></div><div><span class="mono">MV-2612-0371</span><span>냉장고 1</span><span>인천 서구</span><span><em class="tag">설치 완료</em></span></div><div><span class="mono">MV-2612-0366</span><span>침대 프레임 1</span><span>안산시</span><span><em class="tag">설치 완료</em></span></div><div><span class="mono">MV-2612-0358</span><span>책장 2</span><span>양천구</span><span><em class="tag">설치 완료</em></span></div></div></main></div></div>
+  <div class="car"><div class="hd"><span>모빅비서 · 차량 화면</span><span>14:20</span></div><div class="g"><div class="nx"><span>다음 방문 · 3 / 7</span><b>부천시 원미구</b><span class="eta">14:52</span> <span>도착 예정</span></div><div class="al"><b>12분 지연 예상</b>고객에게 안내할까요?<br><u>승인</u></div></div></div>
+  <div class="ph"><div class="scr"><div class="hd"><span>똑똑콜</span><span>00:42</span></div><div class="who">김○○ 고객<small>MV-2612-0418 · 안마의자</small></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bb a"><small>AI</small>내일 오전 10시에서 12시 사이 방문 괜찮으실까요?</div><div class="bb c"><small>고객</small>네, 11시쯤이면 좋아요.</div><div class="res"><b>CONFIRMED</b>12/23 오전 10–12시</div></div></div>
+ </div>
+</div></header>
+<div class="tick" aria-hidden="true"><div><span>WMS</span><span>OMS</span><span>TMS · 설치배송</span><span>택배 · Parcel</span><span>Settlement · 정산</span><span>Billing · 청구</span><span>Open API · Webhook</span><span>AI Dispatch</span><span>Voice AI · 똑똑콜</span><span>In-vehicle Agent · 모빅비서</span><span>Label Designer</span><span>Dock Scheduling</span><span>Stock Count</span><span>WMS</span><span>OMS</span><span>TMS · 설치배송</span><span>택배 · Parcel</span><span>Settlement · 정산</span><span>Billing · 청구</span><span>Open API · Webhook</span><span>AI Dispatch</span><span>Voice AI · 똑똑콜</span><span>In-vehicle Agent · 모빅비서</span><span>Label Designer</span><span>Dock Scheduling</span><span>Stock Count</span></div></div>
+
+<section class="s" id="suite" style="padding-top:clamp(56px,7vw,96px)"><div class="wrap">
+ <div class="top"><span>제품 구성 · Product Suite</span><span class="mono">§01</span></div>
+ <div class="two"><div class="rv"><h2 class="serif">코어는 하나.<br>제품은 넷.</h2></div></div>
+ <div class="suite rv">
+  <a href="#how"><span class="mono">PLATFORM</span><h3>moviq 플랫폼</h3><p>입고·재고·출고·설치배송·택배·정산을 모듈로 조립하는 물류 운영 시스템(WMS·OMS·TMS).</p><i>맞추는 방식 →</i></a>
+  <a href="#demo"><span class="mono">AI DISPATCH</span><h3>AI 배차</h3><p>대기 주문과 기사 일정을 AI가 읽고 배차안을 만듭니다. 확정은 담당자가 합니다.</p><i>시연 영상 →</i></a>
+  <a href="#call"><span class="mono">VOICE AI</span><h3>똑똑콜</h3><p>방문 전 해피콜을 AI가 걸어 시간을 확정하고, 설치 환경을 미리 확인합니다.</p><i>통화 흐름 →</i></a>
+  <a href="#car"><span class="mono">IN-VEHICLE AGENT</span><h3>모빅비서</h3><p>기사님 차량 화면에서 일하는 AI 비서. 기아 PBV와 실증을 준비하고 있습니다.</p><i>차량 화면 →</i></a>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="top"><span>문제 · Why now</span><span class="mono">§02</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">맞춤 개발은 비싸고 오래 걸립니다.<br>범용 노코드 도구는 재고와 정산을 믿을 수 없습니다.</h2></div>
+  <div class="rv">
+   <div class="vs">
+    <div><span>A · 맞춤 개발 (SI)</span><h3>우리 회사에 딱 맞지만, 고칠 때마다 견적서와 몇 달이 필요합니다</h3><p>구축에 몇 달이 걸리고, 업무가 바뀌면 다시 개발합니다. 공급사 쪽에서는 고객 수만큼 코드 갈래가 늘어 유지비가 따라붙습니다.</p></div>
+    <div><span>B · 범용 AI·노코드 빌더</span><h3>화면은 금방 만들지만, 재고와 정산 계산은 아무도 책임지지 않습니다</h3><p>표와 입력 폼은 쉽게 만듭니다. 그러나 재고 원장, 할당, 정산처럼 한 번 틀리면 돈이 새는 계산은 도구가 책임지지 않습니다.</p></div>
+   </div>
+   <div class="vsans">moviq은 <em>틀리면 안 되는 계산은 잠가 두고</em>, 회사마다 다른 부분만 직접 바꾸게 합니다.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="how"><div class="wrap">
+ <div class="top"><span>맞추는 방식 · Platform</span><span class="mono">§03</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">필요한 모듈을 고르고, 회사 규칙을 설정하고,<br>반복 업무는 AI에게 맡깁니다.</h2></div>
+  <div class="cols rv">
+   <div><span class="t">01 / 조립</span><h3>쓰는 업무의 모듈만 켭니다</h3><p>입고·재고·출고·설치배송·택배·정산 가운데 필요한 모듈을 켜면 메뉴와 권한, 사용 설명서, 연동 규격서가 그 구성에 맞게 함께 정리됩니다.</p></div>
+   <div><span class="t">02 / 설정</span><h3>회사 규칙은 담당자가 화면에서 바꿉니다</h3><p>피킹 순서, 정산 요율, 라벨, 작업확인서, 창고 배치도, 배송 권역을 개발 요청 없이 바꾸고 미리 돌려 봅니다.</p></div>
+   <div><span class="t">03 / AI</span><h3>반복되는 일은 AI가 준비하고 사람이 확인합니다</h3><p>업무 방식을 말이나 엑셀로 알려 주면 AI가 설정안을 만듭니다. 운영 중에는 조회와 등록, 배차 준비를 AI가 하고 사람은 확인합니다.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+ <div class="pb v rv">
+  <div><span class="pill">AI DISPATCH</span><h2 class="serif">매일 아침 한 시간씩 걸리던 배차를,<br>AI가 준비하고 담당자는 승인만 합니다.</h2><p class="sub">대기 주문을 지역별로 묶고 기사 일정과 맞추는 일은 매일 반복됩니다. AI가 주문과 일정을 읽어 배차안을 만들고, 담당자는 내용을 확인한 뒤 승인합니다.</p>
+   <div class="pts"><div><b>말로 지시</b><span>"강서·양천 대기 건, 내일 오전으로 묶어줘"</span></div><div><b>근거 표시</b><span>어떤 주문과 일정을 봤는지 단계로 보여 줍니다</span></div></div></div>
+  <div class="vis"><video src="moviq-ai-demo.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="AI 비서가 설치배송 배차를 준비하고 담당자가 승인하는 시연 영상"></video><p class="cap">예시 화면 · 주문번호와 고객사는 가상입니다</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="call"><div class="wrap">
+ <div class="top"><span>똑똑콜 · Voice AI</span><span class="mono">MODULE</span></div>
+ <div class="pb r rv">
+  <div class="vis"><div class="ph"><div class="scr" id="callscr"><div class="hd"><span>똑똑콜 · 사전 해피콜</span><span id="calltm" data-p="통화 중">통화 중 00:42</span></div><div class="who">김○○ 고객<small>MV-2612-0418 · 안마의자 설치</small></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="bb a st"><small>AI</small>안녕하세요, 내일 안마의자 설치 건으로 연락드렸습니다. 오전 10시에서 12시 사이 방문 괜찮으실까요?</div>
+   <div class="bb c st"><small>고객</small>네, 11시쯤이면 좋아요.</div>
+   <div class="bb a st"><small>AI</small>알겠습니다. 엘리베이터가 있는 건물인가요?</div>
+   <div class="bb c st"><small>고객</small>있어요. 근데 현관이 좀 좁아요.</div>
+   <div class="res st"><b>주문에 기록됨</b>방문 12/23 오전 10–12시 확정<br>엘리베이터 있음 · 현관 폭 확인 필요<br>기사 앱에 메모 전달</div></div></div><p class="cap" style="text-align:center">예시 화면 · 통화 내용은 가상입니다</p></div>
+  <div><span class="pill">VOICE AI</span><h2 class="serif">기사님이 운전 중에 걸던 방문 확인 전화를,<br>AI가 미리 걸어 시간을 확정합니다.</h2><p class="sub">설치배송에서 가장 자주 어긋나는 것은 물건이 아니라 약속입니다. 똑똑콜은 방문 전에 고객에게 전화를 걸어 시간을 확정하고, 엘리베이터·사다리차·진입로 같은 설치 환경을 미리 묻습니다.</p>
+   <div class="pts"><div><b>사전 해피콜</b><span>방문 시간 확정과 설치 환경 확인을 한 통화로</span></div><div><b>결과 자동 기록</b><span>통화 내용이 주문과 기사 앱에 바로 남습니다</span></div><div><b>예외는 사람에게</b><span>일정 변경·불만 통화는 담당자에게 넘깁니다</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="band k" id="car"><div class="wrap">
+ <div class="pb rv">
+  <div><span class="pill">IN-VEHICLE AGENT</span>
+   <div class="award"><b>최우수상</b><span>2026 기아 PBV 아이디어 공모전<small>수상을 계기로 차량용 서비스 실증을 준비하고 있습니다</small></span></div>
+   <h2 class="serif">도착 안내와 지연 문자를<br>차량 화면의 AI 비서가 대신 준비합니다.</h2><p class="sub">설치기사님은 하루 대부분을 차 안에서 보냅니다. 모빅비서는 PBV 차량 화면에서 일하는 기사용 AI 비서입니다.</p>
+   <div class="pts"><div><b>자동 안내</b><span>출발, 도착 예정, 도착 10분 전 알림</span></div><div><b>지연 감지</b><span>지연이 예상되면 안내문을 준비하고 기사 승인 후 발송</span></div><div><b>작업 기록</b><span>도착·작업·완료 시간이 자동으로 남습니다</span></div></div></div>
+  <div class="vis"><div class="car"><div class="hd"><span>모빅비서</span><span>화 12/22 · 14:20</span></div>
+   <div class="g"><div class="nx"><span>다음 방문 · 3 / 7</span><b>부천시 원미구 · 매트리스 설치</b><span class="eta">14:52</span> <span>도착 예정 · 약속 14:30–15:00</span></div><div class="al"><b>다음 건 12분 지연 예상</b>광명시 고객에게 안내 문자를 보낼까요?<br><u>승인</u></div></div>
+   <div class="row3"><div>오늘 완료<b>2 / 7</b></div><div>약속 시간 준수<b>100%</b></div><div>사전 해피콜<b>7건 확정</b></div></div></div><p class="cap" style="color:var(--dm)">개발 중 · 예시 화면</p></div>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="top"><span>다른 점 · Why it holds</span><span class="mono">§04</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">AI로 빨리 만들어도,<br>재고와 정산이 틀리지 않게 하는 장치가 있습니다.</h2><p class="sub">AI로 코드를 빨리 쓰는 일은 이제 누구나 합니다. 그 결과를 물류 현장에 그대로 올려도 되는지 판정하는 장치(Guardrail)가 moviq의 본체입니다.</p></div>
+  <div class="rows rv">
+   <div><span class="n">01</span><b>Single codebase</b><p>고객사가 늘어도 코드는 하나입니다. 모듈을 켜고 끄면 메뉴·권한·데이터 구조·설명서·AI 비서의 범위가 같이 움직여서, 고객별 버전이 따로 생기지 않습니다.</p></div>
+   <div><span class="n">02</span><b>Automated guardrails</b><p>재고와 정산의 규칙을 사람의 주의력에 맡기지 않습니다. 자동 테스트 9,370건이 규칙을 지키고, 벗어난 변경은 현장에 닿기 전에 멈춥니다.</p></div>
+   <div><span class="n">03</span><b>AI-built, test-gated</b><p>새 기능은 AI가 만들고, 반영 여부는 같은 검사가 판정합니다. 고객 전용 정산 모듈을 이틀 만에 올릴 수 있었던 이유입니다.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="top"><span>규모 · By the numbers</span><span class="mono">§05</span></div>
+ <div class="nums rv">
+  <div><b>52</b><span>기능 모듈</span></div>
+  <div><b>165</b><span>업무 화면</span></div>
+  <div><b>1,675</b><span>API</span></div>
+  <div><b>9,370</b><span>자동 테스트</span></div>
+  <div><b>3일</b><span>새 고객사 조립</span></div>
+  <div><b>8</b><span>설정 도구</span></div>
+  <div><b>3</b><span>지원 언어</span></div>
+  <div><b>2</b><span>현장 앱</span></div>
+ </div>
+ <p class="note">2026년 12월 자체 집계 기준</p>
+</div></section>
+
+<section class="s dark" id="core" style="padding-top:28px"><div class="wrap">
+ <div class="top"><span>물류 코어 · Core integrity</span><span class="mono">§06</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">재고 한 개, 정산 100원도<br>어긋나지 않도록 잠가 둔 여섯 영역</h2><p class="sub">재고 한 개, 정산 100원이 어긋나면 현장은 시스템을 믿지 않습니다. 그래서 이 여섯 영역은 설정으로도 AI로도 바뀌지 않게 잠가 두었습니다.</p></div>
+  <div class="rv"><table>
+   <thead><tr><th>영역</th><th>moviq이 지키는 것</th><th>틀리면 생기는 일</th></tr></thead>
+   <tbody>
+   <tr><td>재고 원장</td><td>할당, 시리얼·로트 추적, 일자별 마감과 수불</td><td>재고 불일치, 이중 출고</td></tr>
+   <tr><td>입출고 흐름</td><td>입고·출고·이동·반품 15종 이상의 상태 흐름과 되돌리기</td><td>현장 작업 중단</td></tr>
+   <tr><td>동시 작업</td><td>여러 작업자가 같은 재고를 동시에 건드려도 결과가 같음</td><td>한 상품이 두 번 팔림</td></tr>
+   <tr><td>정산·청구</td><td>요율표 산식, 기사 정산, 창고 청구, 현장 결제</td><td>돈이 새거나 과다 청구</td></tr>
+   <tr><td>사람의 승인</td><td>취소·변경·대량 처리는 AI가 준비하고 담당자가 승인</td><td>되돌릴 수 없는 실수</td></tr>
+   <tr><td>보안</td><td>개인정보 암호화, 화면 마스킹, 2단계 인증, 접속 IP 제한</td><td>보안 심사 탈락</td></tr>
+   </tbody></table></div>
+ </div>
+</div></section>
+
+<section class="s" style="padding-top:clamp(64px,8vw,112px)"><div class="wrap">
+ <div class="top"><span>설정 도구 · No-code tools</span><span class="mono">§07</span></div>
+ <div class="two" style="margin-bottom:clamp(28px,4vw,48px)">
+  <div class="rv"><h2 class="serif">개발자를 부르지 않고<br>담당자가 직접 바꾸는 여덟 가지 설정</h2></div><div></div>
+ </div>
+ <div class="tools rv">
+  <div><span class="mono">01</span><b>피킹 전략</b></div>
+  <div><span class="mono">02</span><b>정산 요율</b></div>
+  <div><span class="mono">03</span><b>라벨 디자이너</b></div>
+  <div><span class="mono">04</span><b>작업확인서 양식</b></div>
+  <div><span class="mono">05</span><b>창고 배치도</b></div>
+  <div><span class="mono">06</span><b>업무 흐름 스위치</b></div>
+  <div><span class="mono">07</span><b>권역·출고 창고</b></div>
+  <div><span class="mono">08</span><b>권한</b></div>
+ </div>
+</div></section>
+
+<section class="s" id="steps"><div class="wrap">
+ <div class="top"><span>도입 · Onboarding</span><span class="mono">§08</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">30분 인터뷰부터 실제 가동까지,<br>다섯 단계로 진행합니다.</h2></div>
+  <div class="rows rv">
+   <div><span class="n">01</span><b>Discovery</b><p>품목, 창고, 고객사, 지금 가장 손이 많이 가는 업무를 30분 동안 듣습니다.</p></div>
+   <div><span class="n">02</span><b>조립안 제안</b><p>필요한 모듈 조합과 회사별 설정을 한 장으로 정리해 드립니다.</p></div>
+   <div><span class="n">03</span><b>자동 검사</b><p>재고·정산 규칙과 부딪히는 구성은 여기서 걸러집니다.</p></div>
+   <div><span class="n">04</span><b>Dry run</b><p>귀사의 실제 주문 예시를 넣어 화면과 흐름을 미리 돌려 봅니다.</p></div>
+   <div><span class="n" style="color:var(--or)">05</span><b>Go-live</b><p>고객사 전용 서버에서 운영을 시작합니다.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="cta" id="contact"><div class="wrap">
+ <div><h2 class="serif">제안서보다 먼저,<br>귀사 업무로 돌아가는 화면을 보여 드리겠습니다.</h2><p>30분만 업무 방식을 들려주시면, 다음 미팅에 조립안과 미리 보기 화면을 가져갑니다.</p></div>
+ <div class="r"><a class="btn k" href="mailto:ted@moviqai.com?subject=moviq%20%EB%8D%B0%EB%AA%A8%20%EC%8B%A0%EC%B2%AD">데모 일정 잡기 <span class="mono">→</span></a><a class="mono" href="mailto:ted@moviqai.com">ted@moviqai.com</a></div>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="#top"><i></i>moviq</a><span>The New Standard in Logistics, Powered by AI</span><span class="mono">moviqai.co.kr · © 2026</span></div></footer>
+</template>
+<template id="t-en">
+<nav><div class="wrap">
+ <a class="logo" href="#top"><i></i>moviq <small>Logistics Operations AI</small></a>
+ <div class="links"><a href="#suite">Products</a><a href="#demo">AI Dispatch</a><a href="#call">TokTok Call</a><a href="#car">Moviq Copilot</a><a href="#core">Logistics Core</a><a href="#steps">Onboarding</a><span class="lang"><a role="button" tabindex="0" data-l="ko">KO</a><a role="button" tabindex="0" data-l="en">EN</a><a role="button" tabindex="0" data-l="zh">中文</a></span><a class="cta" href="#contact">Book a demo</a></div>
+</div></nav>
+
+<header id="top"><div class="wrap hero">
+ <div>
+  <p class="eyebrow">Logistics Operating Platform · Vertical AI</p>
+  <h1 class="serif">Logistics systems,<br>from months<br><em>to three days.</em></h1>
+  <p class="lede">A logistics operating platform built by a team that runs installation delivery and warehouses itself. The core stays fixed; only what differs by company is fitted — by assembly, configuration and AI.</p>
+  <div class="ctas"><a class="btn" href="#contact">Book a demo <span class="mono">→</span></a><a class="tl" href="#demo">Watch AI Dispatch (24 sec)</a></div>
+  <div class="facts"><span><b>52</b>modules</span><span><b>1,675</b>APIs</span><span><b>9,370</b>automated tests</span><span><b>3 days</b>to configure</span></div>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <div class="win w1"><div class="bar"><i></i><i></i><i></i><span>moviq · Operations</span></div>
+   <div class="dash"><aside><b><i></i>moviq</b><p class="on">Operations</p><p>Inbound</p><p>Inventory</p><p>Outbound waves</p><p>Installation dispatch</p><p>Parcel waybills</p><p>Settlement</p><p>Open API</p></aside>
+   <main><div class="kp"><div><span>Shipped today</span><b>1,284</b></div><div><span>Inbound due</span><b>36</b></div><div class="hot"><span>Awaiting dispatch</span><b>6</b></div><div><span>Installed</span><b>41</b></div></div>
+   <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:66%"></i><i style="height:58%"></i><i class="k" style="height:81%"></i><i style="height:72%"></i><i style="height:64%"></i><i class="o" style="height:94%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:43%"></i></div>
+   <div class="tb"><div><span>Order no.</span><span>Item</span><span>Area</span><span>Status</span></div><div><span class="mono">MV-2612-0418</span><span>Massage chair ×1</span><span>Gangseo</span><span><em class="tag o">Awaiting dispatch</em></span></div><div><span class="mono">MV-2612-0402</span><span>Mattress ×1</span><span>Bucheon</span><span><em class="tag">Loaded</em></span></div><div><span class="mono">MV-2612-0397</span><span>3-seat sofa ×1</span><span>Gwangmyeong</span><span><em class="tag f">Out for delivery</em></span></div><div><span class="mono">MV-2612-0385</span><span>Dining set ×1</span><span>Siheung</span><span><em class="tag">Installed</em></span></div><div><span class="mono">MV-2612-0377</span><span>Water purifier ×2</span><span>Gimpo</span><span><em class="tag">Installed</em></span></div><div><span class="mono">MV-2612-0371</span><span>Refrigerator ×1</span><span>Incheon Seo-gu</span><span><em class="tag">Installed</em></span></div><div><span class="mono">MV-2612-0366</span><span>Bed frame ×1</span><span>Ansan</span><span><em class="tag">Installed</em></span></div><div><span class="mono">MV-2612-0358</span><span>Bookshelf ×2</span><span>Yangcheon</span><span><em class="tag">Installed</em></span></div></div></main></div></div>
+  <div class="car"><div class="hd"><span>Moviq Copilot · In-vehicle</span><span>14:20</span></div><div class="g"><div class="nx"><span>Next stop · 3 / 7</span><b>Wonmi-gu, Bucheon</b><span class="eta">14:52</span> <span>ETA</span></div><div class="al"><b>12-min delay expected</b>Notify the customer?<br><u>Approve</u></div></div></div>
+  <div class="ph"><div class="scr"><div class="hd"><span>TokTok Call</span><span>00:42</span></div><div class="who">Customer Kim<small>MV-2612-0418 · Massage chair</small></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bb a"><small>AI</small>Would tomorrow between 10 and 12 work for the visit?</div><div class="bb c"><small>Customer</small>Yes, around 11 is good.</div><div class="res"><b>CONFIRMED</b>Dec 23, 10–12 AM</div></div></div>
+ </div>
+</div></header>
+<div class="tick" aria-hidden="true"><div><span>WMS</span><span>OMS</span><span>TMS · Installation delivery</span><span>Parcel</span><span>Settlement</span><span>Billing</span><span>Open API · Webhook</span><span>AI Dispatch</span><span>Voice AI · TokTok Call</span><span>In-vehicle Agent · Moviq Copilot</span><span>Label Designer</span><span>Dock Scheduling</span><span>Stock Count</span><span>WMS</span><span>OMS</span><span>TMS · Installation delivery</span><span>Parcel</span><span>Settlement</span><span>Billing</span><span>Open API · Webhook</span><span>AI Dispatch</span><span>Voice AI · TokTok Call</span><span>In-vehicle Agent · Moviq Copilot</span><span>Label Designer</span><span>Dock Scheduling</span><span>Stock Count</span></div></div>
+
+<section class="s" id="suite" style="padding-top:clamp(56px,7vw,96px)"><div class="wrap">
+ <div class="top"><span>Product Suite</span><span class="mono">§01</span></div>
+ <div class="two"><div class="rv"><h2 class="serif">One core.<br>Four products.</h2></div></div>
+ <div class="suite rv">
+  <a href="#how"><span class="mono">PLATFORM</span><h3>moviq Platform</h3><p>A logistics operating system (WMS · OMS · TMS) assembled from modules: inbound, inventory, outbound, installation delivery, parcel and settlement.</p><i>How it fits →</i></a>
+  <a href="#demo"><span class="mono">AI DISPATCH</span><h3>AI Dispatch</h3><p>AI reads pending orders and driver schedules and drafts the dispatch plan. A person confirms it.</p><i>Watch the demo →</i></a>
+  <a href="#call"><span class="mono">VOICE AI</span><h3>TokTok Call</h3><p>AI places the pre-visit call, confirms the time slot and checks the installation environment in advance.</p><i>See the call flow →</i></a>
+  <a href="#car"><span class="mono">IN-VEHICLE AGENT</span><h3>Moviq Copilot</h3><p>An AI assistant that works on the driver's in-vehicle display. We are preparing a field pilot with Kia PBV.</p><i>See the display →</i></a>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="top"><span>The problem · Why now</span><span class="mono">§02</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">Custom development is slow and expensive.<br>Generic no-code tools can't be trusted with inventory and settlement.</h2></div>
+  <div class="rv">
+   <div class="vs">
+    <div><span>A · Custom development (SI)</span><h3>A perfect fit — but every change needs a new quote and months of work</h3><p>Months to build, and a rebuild whenever the process changes. On the vendor side, every customer becomes another code branch to maintain.</p></div>
+    <div><span>B · General-purpose AI / no-code builders</span><h3>Screens are quick to build — but no one is accountable for inventory and settlement math</h3><p>Tables and forms are easy. But the calculations where one mistake leaks money — stock ledger, allocation, settlement — are not something the tool takes responsibility for.</p></div>
+   </div>
+   <div class="vsans">moviq <em>locks the calculations that must never be wrong</em> and lets you change only what differs by company.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="how"><div class="wrap">
+ <div class="top"><span>How it fits · Platform</span><span class="mono">§03</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">Pick the modules you need, set your company's rules,<br>and hand the repetitive work to AI.</h2></div>
+  <div class="cols rv">
+   <div><span class="t">01 / Assemble</span><h3>Turn on only the modules you use</h3><p>Switch on the modules you need — inbound, inventory, outbound, installation delivery, parcel, settlement — and menus, permissions, user manuals and API specs line up with that exact configuration.</p></div>
+   <div><span class="t">02 / Configure</span><h3>Your own staff change the rules on screen</h3><p>Picking order, settlement rates, labels, work confirmation forms, warehouse layout and delivery zones are changed without a development request, and previewed before going live.</p></div>
+   <div><span class="t">03 / AI</span><h3>AI prepares the repetitive work; people confirm</h3><p>Describe how you work, in words or a spreadsheet, and AI drafts the configuration. In daily operation AI handles lookups, entries and dispatch prep; people review.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+ <div class="pb v rv">
+  <div><span class="pill">AI DISPATCH</span><h2 class="serif">Dispatch used to take an hour every morning.<br>Now AI prepares it and the dispatcher just approves.</h2><p class="sub">Grouping pending orders by area and matching them to driver schedules is the same work every morning. AI reads the orders and schedules and drafts the plan; the dispatcher reviews and approves.</p>
+   <div class="pts"><div><b>Instruct in words</b><span>"Bundle the pending Gangseo and Yangcheon jobs for tomorrow morning"</span></div><div><b>Shows its work</b><span>Each step shows which orders and schedules it looked at</span></div></div></div>
+  <div class="vis"><video src="moviq-ai-demo.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="AI dispatch demo video"></video><p class="cap">Sample screen · order numbers and customers are fictional</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="call"><div class="wrap">
+ <div class="top"><span>TokTok Call · Voice AI</span><span class="mono">MODULE</span></div>
+ <div class="pb r rv">
+  <div class="vis"><div class="ph"><div class="scr" id="callscr"><div class="hd"><span>TokTok Call · Pre-visit call</span><span id="calltm" data-p="On call">On call 00:42</span></div><div class="who">Customer Kim<small>MV-2612-0418 · Massage chair installation</small></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="bb a st"><small>AI</small>Hello, I'm calling about tomorrow's massage chair installation. Would a visit between 10 and 12 in the morning work for you?</div>
+   <div class="bb c st"><small>Customer</small>Yes, around 11 is good.</div>
+   <div class="bb a st"><small>AI</small>Understood. Does the building have an elevator?</div>
+   <div class="bb c st"><small>Customer</small>It does. The entrance is a bit narrow, though.</div>
+   <div class="res st"><b>Saved to the order</b>Visit confirmed Dec 23, 10–12 AM<br>Elevator available · check entrance width<br>Note sent to the driver app</div></div></div><p class="cap" style="text-align:center">Sample screen · the conversation is fictional</p></div>
+  <div><span class="pill">VOICE AI</span><h2 class="serif">The visit-confirmation calls drivers made while driving<br>are now placed in advance by AI.</h2><p class="sub">In installation delivery, what slips most often is not the product but the appointment. TokTok Call phones the customer before the visit, confirms the time slot and asks about the installation environment — elevator, ladder truck, access route.</p>
+   <div class="pts"><div><b>Pre-visit call</b><span>Time slot and installation environment confirmed in a single call</span></div><div><b>Automatic logging</b><span>The outcome lands in the order and the driver app right away</span></div><div><b>Exceptions go to people</b><span>Rescheduling and complaint calls are handed to staff</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="band k" id="car"><div class="wrap">
+ <div class="pb rv">
+  <div><span class="pill">IN-VEHICLE AGENT</span>
+   <div class="award"><b>Grand Prize</b><span>2026 Kia PBV Idea Contest<small>The award led to a field pilot of in-vehicle services, now in preparation</small></span></div>
+   <h2 class="serif">Arrival notices and delay messages are prepared<br>by the AI assistant on the vehicle display.</h2><p class="sub">Installation drivers spend most of the day in the vehicle. Moviq Copilot is a driver-side AI assistant running on the PBV display.</p>
+   <div class="pts"><div><b>Auto notifications</b><span>Departure, ETA and a 10-minutes-away alert</span></div><div><b>Delay detection</b><span>Prepares a notice when a delay is likely; sent after driver approval</span></div><div><b>Work log</b><span>Arrival, work and completion times are recorded automatically</span></div></div></div>
+  <div class="vis"><div class="car"><div class="hd"><span>Moviq Copilot</span><span>Tue Dec 22 · 14:20</span></div>
+   <div class="g"><div class="nx"><span>Next stop · 3 / 7</span><b>Wonmi-gu, Bucheon · Mattress installation</b><span class="eta">14:52</span> <span>ETA · promised 14:30–15:00</span></div><div class="al"><b>Next job: 12-min delay expected</b>Send a notice to the Gwangmyeong customer?<br><u>Approve</u></div></div>
+   <div class="row3"><div>Done today<b>2 / 7</b></div><div>On-time rate<b>100%</b></div><div>Pre-visit call<b>7 confirmed</b></div></div></div><p class="cap" style="color:var(--dm)">In development · sample screen</p></div>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="top"><span>What's different · Why it holds</span><span class="mono">§04</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">Even when AI builds fast,<br>guardrails keep inventory and settlement from going wrong.</h2><p class="sub">Anyone can write code quickly with AI now. The guardrail that decides whether that output is safe to put into a live logistics operation — that is the body of moviq.</p></div>
+  <div class="rows rv">
+   <div><span class="n">01</span><b>Single codebase</b><p>More customers, still one codebase. Turn modules on or off and menus, permissions, data structure, manuals and the AI assistant's scope move together, so no per-customer version ever forks off.</p></div>
+   <div><span class="n">02</span><b>Automated guardrails</b><p>Inventory and settlement rules are not left to human attention. 9,370 automated tests hold the rules, and a change that breaks them stops before it reaches the floor.</p></div>
+   <div><span class="n">03</span><b>AI-built, test-gated</b><p>AI builds new features; the same tests decide whether they ship. That is how a customer-specific settlement module went live in two days.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="top"><span>Scale · By the numbers</span><span class="mono">§05</span></div>
+ <div class="nums rv">
+  <div><b>52</b><span>Functional modules</span></div>
+  <div><b>165</b><span>Business screens</span></div>
+  <div><b>1,675</b><span>API</span></div>
+  <div><b>9,370</b><span>Automated tests</span></div>
+  <div><b>3 days</b><span>New customer setup</span></div>
+  <div><b>8</b><span>Configuration tools</span></div>
+  <div><b>3</b><span>Languages</span></div>
+  <div><b>2</b><span>Field apps</span></div>
+ </div>
+ <p class="note">Internal count, December 2026</p>
+</div></section>
+
+<section class="s dark" id="core" style="padding-top:28px"><div class="wrap">
+ <div class="top"><span>Logistics Core · Core integrity</span><span class="mono">§06</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">Six areas locked so that not one unit of stock<br>or one won of settlement drifts</h2><p class="sub">When stock is off by one unit or a settlement by a hundred won, the floor stops trusting the system. So these six areas are locked — neither configuration nor AI can change them.</p></div>
+  <div class="rv"><table>
+   <thead><tr><th>Area</th><th>What moviq guarantees</th><th>What goes wrong otherwise</th></tr></thead>
+   <tbody>
+   <tr><td>Stock ledger</td><td>Allocation, serial and lot tracking, daily closing and stock movements</td><td>Stock mismatch, double shipment</td></tr>
+   <tr><td>In/outbound flows</td><td>15+ state flows for inbound, outbound, transfer and returns, with rollback</td><td>Floor work stops</td></tr>
+   <tr><td>Concurrency</td><td>Same result even when several workers touch the same stock at once</td><td>One item sold twice</td></tr>
+   <tr><td>Settlement · billing</td><td>Rate-table formulas, driver settlement, warehouse billing, on-site payment</td><td>Leakage or overbilling</td></tr>
+   <tr><td>Human approval</td><td>AI prepares cancellations, changes and bulk actions; staff approve</td><td>Mistakes that can't be undone</td></tr>
+   <tr><td>Security</td><td>PII encryption, on-screen masking, two-factor auth, IP allowlisting</td><td>Failed security review</td></tr>
+   </tbody></table></div>
+ </div>
+</div></section>
+
+<section class="s" style="padding-top:clamp(64px,8vw,112px)"><div class="wrap">
+ <div class="top"><span>Configuration tools · No-code tools</span><span class="mono">§07</span></div>
+ <div class="two" style="margin-bottom:clamp(28px,4vw,48px)">
+  <div class="rv"><h2 class="serif">Eight settings your staff change themselves,<br>without calling a developer</h2></div><div></div>
+ </div>
+ <div class="tools rv">
+  <div><span class="mono">01</span><b>Picking strategy</b></div>
+  <div><span class="mono">02</span><b>Settlement rates</b></div>
+  <div><span class="mono">03</span><b>Label designer</b></div>
+  <div><span class="mono">04</span><b>Work confirmation forms</b></div>
+  <div><span class="mono">05</span><b>Warehouse layout</b></div>
+  <div><span class="mono">06</span><b>Workflow switches</b></div>
+  <div><span class="mono">07</span><b>Zones · shipping warehouse</b></div>
+  <div><span class="mono">08</span><b>Permissions</b></div>
+ </div>
+</div></section>
+
+<section class="s" id="steps"><div class="wrap">
+ <div class="top"><span>Onboarding</span><span class="mono">§08</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">From a 30-minute interview to live operation,<br>in five steps.</h2></div>
+  <div class="rows rv">
+   <div><span class="n">01</span><b>Discovery</b><p>We spend 30 minutes on your items, warehouses, customers and whatever takes the most manual effort today.</p></div>
+   <div><span class="n">02</span><b>Assembly proposal</b><p>The module mix and company-specific settings, summarized on one page.</p></div>
+   <div><span class="n">03</span><b>Automated checks</b><p>Any configuration that conflicts with inventory or settlement rules is caught here.</p></div>
+   <div><span class="n">04</span><b>Dry run</b><p>We load your real order samples and run the screens and flows in advance.</p></div>
+   <div><span class="n" style="color:var(--or)">05</span><b>Go-live</b><p>Operation starts on your dedicated servers.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="cta" id="contact"><div class="wrap">
+ <div><h2 class="serif">Before a proposal,<br>we'll show you screens running on your own workflow.</h2><p>Give us 30 minutes on how you work, and we'll bring the assembly plan and a working preview to the next meeting.</p></div>
+ <div class="r"><a class="btn k" href="mailto:ted@moviqai.com?subject=moviq%20demo%20request">Book a demo <span class="mono">→</span></a><a class="mono" href="mailto:ted@moviqai.com">ted@moviqai.com</a></div>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="#top"><i></i>moviq</a><span>The New Standard in Logistics, Powered by AI</span><span class="mono">moviqai.co.kr · © 2026</span></div></footer>
+</template>
+<template id="t-zh">
+<nav><div class="wrap">
+ <a class="logo" href="#top"><i></i>moviq <small>物流运营 AI</small></a>
+ <div class="links"><a href="#suite">产品</a><a href="#demo">AI 派车</a><a href="#call">TokTok Call</a><a href="#car">Moviq 助手</a><a href="#core">物流核心</a><a href="#steps">导入流程</a><span class="lang"><a role="button" tabindex="0" data-l="ko">KO</a><a role="button" tabindex="0" data-l="en">EN</a><a role="button" tabindex="0" data-l="zh">中文</a></span><a class="cta" href="#contact">预约演示</a></div>
+</div></nav>
+
+<header id="top"><div class="wrap hero">
+ <div>
+  <p class="eyebrow">Logistics Operating Platform · Vertical AI</p>
+  <h1 class="serif">物流系统上线，<br>从几个月<br><em>到 3 天。</em></h1>
+  <p class="lede">由亲自运营送装和仓库的团队打造的物流运营平台。库存与结算等核心保持不动，只把各家不同的业务通过组装、配置和 AI 来适配。</p>
+  <div class="ctas"><a class="btn" href="#contact">预约演示 <span class="mono">→</span></a><a class="tl" href="#demo">观看 AI 派车演示（24 秒）</a></div>
+  <div class="facts"><span><b>52</b>modules</span><span><b>1,675</b>APIs</span><span><b>9,370</b>automated tests</span><span><b>3 days</b>to configure</span></div>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <div class="win w1"><div class="bar"><i></i><i></i><i></i><span>moviq · 运营概览</span></div>
+   <div class="dash"><aside><b><i></i>moviq</b><p class="on">运营概览</p><p>入库</p><p>库存</p><p>出库波次</p><p>送装派车</p><p>快递运单</p><p>结算</p><p>Open API</p></aside>
+   <main><div class="kp"><div><span>今日出库</span><b>1,284</b></div><div><span>预计入库</span><b>36</b></div><div class="hot"><span>待派车</span><b>6</b></div><div><span>安装完成</span><b>41</b></div></div>
+   <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:66%"></i><i style="height:58%"></i><i class="k" style="height:81%"></i><i style="height:72%"></i><i style="height:64%"></i><i class="o" style="height:94%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:43%"></i></div>
+   <div class="tb"><div><span>订单号</span><span>品项</span><span>区域</span><span>状态</span></div><div><span class="mono">MV-2612-0418</span><span>按摩椅 1</span><span>江西区</span><span><em class="tag o">待派车</em></span></div><div><span class="mono">MV-2612-0402</span><span>床垫 1</span><span>富川市</span><span><em class="tag">已装车</em></span></div><div><span class="mono">MV-2612-0397</span><span>三人沙发 1</span><span>光明市</span><span><em class="tag f">配送中</em></span></div><div><span class="mono">MV-2612-0385</span><span>餐桌套装 1</span><span>始兴市</span><span><em class="tag">安装完成</em></span></div><div><span class="mono">MV-2612-0377</span><span>净水器 2</span><span>金浦市</span><span><em class="tag">安装完成</em></span></div><div><span class="mono">MV-2612-0371</span><span>冰箱 1</span><span>仁川西区</span><span><em class="tag">安装完成</em></span></div><div><span class="mono">MV-2612-0366</span><span>床架 1</span><span>安山市</span><span><em class="tag">安装完成</em></span></div><div><span class="mono">MV-2612-0358</span><span>书柜 2</span><span>阳川区</span><span><em class="tag">安装完成</em></span></div></div></main></div></div>
+  <div class="car"><div class="hd"><span>Moviq 助手 · 车载屏</span><span>14:20</span></div><div class="g"><div class="nx"><span>下一站 · 3 / 7</span><b>富川市 远美区</b><span class="eta">14:52</span> <span>预计到达</span></div><div class="al"><b>预计延误 12 分钟</b>是否通知客户？<br><u>批准</u></div></div></div>
+  <div class="ph"><div class="scr"><div class="hd"><span>TokTok Call</span><span>00:42</span></div><div class="who">金○○ 客户<small>MV-2612-0418 · 按摩椅</small></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bb a"><small>AI</small>明天上午 10 点到 12 点之间上门可以吗？</div><div class="bb c"><small>客户</small>可以，11 点左右比较好。</div><div class="res"><b>CONFIRMED</b>12/23 上午 10–12 点</div></div></div>
+ </div>
+</div></header>
+<div class="tick" aria-hidden="true"><div><span>WMS</span><span>OMS</span><span>TMS · 送装配送</span><span>快递 · Parcel</span><span>Settlement · 结算</span><span>Billing · 计费</span><span>Open API · Webhook</span><span>AI Dispatch</span><span>Voice AI · TokTok Call</span><span>In-vehicle Agent · Moviq 助手</span><span>Label Designer</span><span>Dock Scheduling</span><span>Stock Count</span><span>WMS</span><span>OMS</span><span>TMS · 送装配送</span><span>快递 · Parcel</span><span>Settlement · 结算</span><span>Billing · 计费</span><span>Open API · Webhook</span><span>AI Dispatch</span><span>Voice AI · TokTok Call</span><span>In-vehicle Agent · Moviq 助手</span><span>Label Designer</span><span>Dock Scheduling</span><span>Stock Count</span></div></div>
+
+<section class="s" id="suite" style="padding-top:clamp(56px,7vw,96px)"><div class="wrap">
+ <div class="top"><span>产品构成 · Product Suite</span><span class="mono">§01</span></div>
+ <div class="two"><div class="rv"><h2 class="serif">一个核心。<br>四款产品。</h2></div></div>
+ <div class="suite rv">
+  <a href="#how"><span class="mono">PLATFORM</span><h3>moviq 平台</h3><p>以模块组装入库、库存、出库、送装、快递、结算的物流运营系统（WMS·OMS·TMS）。</p><i>适配方式 →</i></a>
+  <a href="#demo"><span class="mono">AI DISPATCH</span><h3>AI 派车</h3><p>AI 读取待派订单和司机日程，生成派车方案，由负责人确认。</p><i>演示视频 →</i></a>
+  <a href="#call"><span class="mono">VOICE AI</span><h3>TokTok Call</h3><p>上门前的预约电话由 AI 拨打，确认时间，并提前了解安装环境。</p><i>通话流程 →</i></a>
+  <a href="#car"><span class="mono">IN-VEHICLE AGENT</span><h3>Moviq 助手</h3><p>在司机车载屏上工作的 AI 助手，正与起亚 PBV 筹备实证。</p><i>车载画面 →</i></a>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="top"><span>问题 · Why now</span><span class="mono">§02</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">定制开发又贵又慢，<br>通用无代码工具的库存和结算不可信。</h2></div>
+  <div class="rv">
+   <div class="vs">
+    <div><span>A · 定制开发（SI）</span><h3>完全贴合，但每次修改都要重新报价、再等几个月</h3><p>建设需要数月，业务一变就得重新开发。对供应商而言，客户越多代码分支越多，维护成本随之增加。</p></div>
+    <div><span>B · 通用 AI / 无代码工具</span><h3>界面很快做好，但库存和结算的计算没人负责</h3><p>表格和表单很容易做。但库存台账、分配、结算这类错一次就漏钱的计算，工具并不负责。</p></div>
+   </div>
+   <div class="vsans">moviq <em>锁住不能出错的计算</em>，只让企业自行修改各不相同的部分。</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="how"><div class="wrap">
+ <div class="top"><span>适配方式 · Platform</span><span class="mono">§03</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">选择需要的模块，设置企业规则，<br>把重复工作交给 AI。</h2></div>
+  <div class="cols rv">
+   <div><span class="t">01 / 组装</span><h3>只开启用得到的模块</h3><p>在入库、库存、出库、送装、快递、结算中开启所需模块，菜单、权限、使用手册、接口规范会按该配置一并整理好。</p></div>
+   <div><span class="t">02 / 配置</span><h3>企业规则由业务人员在界面上修改</h3><p>拣货顺序、结算费率、标签、作业确认单、仓库布局、配送区域，无需开发即可修改并提前试运行。</p></div>
+   <div><span class="t">03 / AI</span><h3>重复工作由 AI 准备，人来确认</h3><p>用口头或 Excel 说明业务方式，AI 就会生成配置方案。运营中由 AI 负责查询、录入和派车准备，人负责确认。</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+ <div class="pb v rv">
+  <div><span class="pill">AI DISPATCH</span><h2 class="serif">每天早上要花一小时的派车，<br>现在由 AI 准备，调度员只需批准。</h2><p class="sub">按区域合并待派订单、再与司机日程匹配，是每天重复的工作。AI 读取订单和日程生成派车方案，调度员确认内容后批准，随后自动完成确认和客户短信通知。</p>
+   <div class="pts"><div><b>口头下达</b><span>“把江西、阳川的待派单合并到明天上午”</span></div><div><b>展示依据</b><span>分步骤显示查看了哪些订单和日程</span></div></div></div>
+  <div class="vis"><video src="moviq-ai-demo.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="AI dispatch demo video"></video><p class="cap">示例画面 · 订单号与客户均为虚构</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="call"><div class="wrap">
+ <div class="top"><span>TokTok Call · Voice AI</span><span class="mono">MODULE</span></div>
+ <div class="pb r rv">
+  <div class="vis"><div class="ph"><div class="scr" id="callscr"><div class="hd"><span>TokTok Call · 上门前预约电话</span><span id="calltm" data-p="通话中">通话中 00:42</span></div><div class="who">金○○ 客户<small>MV-2612-0418 · 按摩椅安装</small></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="bb a st"><small>AI</small>您好，就明天的按摩椅安装与您联系。上午 10 点到 12 点之间上门可以吗？</div>
+   <div class="bb c st"><small>客户</small>可以，11 点左右比较好。</div>
+   <div class="bb a st"><small>AI</small>好的。请问楼里有电梯吗？</div>
+   <div class="bb c st"><small>客户</small>有的，不过玄关有点窄。</div>
+   <div class="res st"><b>已记录到订单</b>上门时间确认：12/23 上午 10–12 点<br>有电梯 · 需确认玄关宽度<br>备注已发送至司机 App</div></div></div><p class="cap" style="text-align:center">示例画面 · 通话内容为虚构</p></div>
+  <div><span class="pill">VOICE AI</span><h2 class="serif">司机边开车边打的上门确认电话，<br>由 AI 提前拨打并确认时间。</h2><p class="sub">在送装配送中，最容易出问题的不是货物，而是约定。TokTok Call 在上门前致电客户确认时间，并提前询问电梯、云梯车、进场通道等安装环境。</p>
+   <div class="pts"><div><b>上门前预约电话</b><span>一通电话确认上门时间和安装环境</span></div><div><b>结果自动记录</b><span>通话内容即时写入订单和司机 App</span></div><div><b>例外交给人</b><span>改期和投诉电话转交负责人</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="band k" id="car"><div class="wrap">
+ <div class="pb rv">
+  <div><span class="pill">IN-VEHICLE AGENT</span>
+   <div class="award"><b>最优秀奖</b><span>2026 起亚 PBV 创意大赛<small>以获奖为契机，正在筹备车载服务实证</small></span></div>
+   <h2 class="serif">到达通知和延误短信，<br>由车载屏上的 AI 助手代为准备。</h2><p class="sub">安装司机一天大部分时间都在车里。Moviq 助手是在 PBV 车载屏上工作的司机专用 AI 助手。</p>
+   <div class="pts"><div><b>自动通知</b><span>出发、预计到达、到达前 10 分钟提醒</span></div><div><b>延误预警</b><span>预计延误时准备通知，司机批准后发送</span></div><div><b>作业记录</b><span>到达、作业、完成时间自动留存</span></div></div></div>
+  <div class="vis"><div class="car"><div class="hd"><span>Moviq 助手</span><span>周二 12/22 · 14:20</span></div>
+   <div class="g"><div class="nx"><span>下一站 · 3 / 7</span><b>富川市 远美区 · 床垫安装</b><span class="eta">14:52</span> <span>预计到达 · 约定 14:30–15:00</span></div><div class="al"><b>下一单预计延误 12 分钟</b>是否向光明市客户发送通知短信？<br><u>批准</u></div></div>
+   <div class="row3"><div>今日完成<b>2 / 7</b></div><div>准时率<b>100%</b></div><div>上门前预约电话<b>7 单已确认</b></div></div></div><p class="cap" style="color:var(--dm)">开发中 · 示例画面</p></div>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="top"><span>不同之处 · Why it holds</span><span class="mono">§04</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">即使用 AI 快速开发，<br>也有机制保证库存和结算不出错。</h2><p class="sub">如今谁都能用 AI 快速写代码。判断这些结果能否直接上到物流现场的机制（Guardrail），才是 moviq 的主体。</p></div>
+  <div class="rows rv">
+   <div><span class="n">01</span><b>Single codebase</b><p>客户再多，代码只有一套。开关模块时，菜单、权限、数据结构、手册、AI 助手的范围同步变化，不会产生客户专属版本。</p></div>
+   <div><span class="n">02</span><b>Automated guardrails</b><p>库存和结算规则不依赖人的注意力。9,370 项自动化测试守住规则，越界的变更在到达现场之前就会被拦下。</p></div>
+   <div><span class="n">03</span><b>AI-built, test-gated</b><p>新功能由 AI 开发，是否上线由同一套检查判定。这就是客户专属结算模块两天即可上线的原因。</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="top"><span>规模 · By the numbers</span><span class="mono">§05</span></div>
+ <div class="nums rv">
+  <div><b>52</b><span>功能模块</span></div>
+  <div><b>165</b><span>业务界面</span></div>
+  <div><b>1,675</b><span>API</span></div>
+  <div><b>9,370</b><span>自动化测试</span></div>
+  <div><b>3 天</b><span>新客户配置</span></div>
+  <div><b>8</b><span>配置工具</span></div>
+  <div><b>3</b><span>支持语言</span></div>
+  <div><b>2</b><span>现场 App</span></div>
+ </div>
+ <p class="note">截至 2026 年 12 月内部统计</p>
+</div></section>
+
+<section class="s dark" id="core" style="padding-top:28px"><div class="wrap">
+ <div class="top"><span>物流核心 · Core integrity</span><span class="mono">§06</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">为了库存不差一件、结算不差一分钱<br>而锁定的六个领域</h2><p class="sub">库存差一件、结算差一百韩元，现场就不再信任系统。因此这六个领域被锁定，配置和 AI 都无法改动。</p></div>
+  <div class="rv"><table>
+   <thead><tr><th>领域</th><th>moviq 守住的内容</th><th>出错的后果</th></tr></thead>
+   <tbody>
+   <tr><td>库存台账</td><td>分配、序列号与批次追踪、日结与收发存</td><td>库存不符、重复出库</td></tr>
+   <tr><td>出入库流程</td><td>入库、出库、移库、退货等 15 种以上状态流转及回退</td><td>现场作业中断</td></tr>
+   <tr><td>并发作业</td><td>多名作业员同时操作同一库存，结果依然一致</td><td>一件商品卖出两次</td></tr>
+   <tr><td>结算 · 计费</td><td>费率公式、司机结算、仓储计费、现场收款</td><td>漏收或多收</td></tr>
+   <tr><td>人工批准</td><td>取消、变更、批量处理由 AI 准备，负责人批准</td><td>无法挽回的失误</td></tr>
+   <tr><td>安全</td><td>个人信息加密、界面脱敏、双重认证、访问 IP 限制</td><td>安全审查不通过</td></tr>
+   </tbody></table></div>
+ </div>
+</div></section>
+
+<section class="s" style="padding-top:clamp(64px,8vw,112px)"><div class="wrap">
+ <div class="top"><span>配置工具 · No-code tools</span><span class="mono">§07</span></div>
+ <div class="two" style="margin-bottom:clamp(28px,4vw,48px)">
+  <div class="rv"><h2 class="serif">不用找开发人员，<br>业务人员自己修改的八项设置</h2></div><div></div>
+ </div>
+ <div class="tools rv">
+  <div><span class="mono">01</span><b>拣货策略</b></div>
+  <div><span class="mono">02</span><b>结算费率</b></div>
+  <div><span class="mono">03</span><b>标签设计器</b></div>
+  <div><span class="mono">04</span><b>作业确认单模板</b></div>
+  <div><span class="mono">05</span><b>仓库布局图</b></div>
+  <div><span class="mono">06</span><b>业务流程开关</b></div>
+  <div><span class="mono">07</span><b>区域 · 出库仓</b></div>
+  <div><span class="mono">08</span><b>权限</b></div>
+ </div>
+</div></section>
+
+<section class="s" id="steps"><div class="wrap">
+ <div class="top"><span>导入 · Onboarding</span><span class="mono">§08</span></div>
+ <div class="two">
+  <div class="rv"><h2 class="serif">从 30 分钟访谈到正式运行，<br>分五步进行。</h2></div>
+  <div class="rows rv">
+   <div><span class="n">01</span><b>Discovery</b><p>用 30 分钟了解品项、仓库、客户以及目前最耗人力的业务。</p></div>
+   <div><span class="n">02</span><b>组装方案提案</b><p>将所需模块组合和企业专属配置整理成一页。</p></div>
+   <div><span class="n">03</span><b>自动检查</b><p>与库存、结算规则冲突的配置在此被拦下。</p></div>
+   <div><span class="n">04</span><b>Dry run</b><p>导入贵司的真实订单样例，提前试跑界面和流程。</p></div>
+   <div><span class="n" style="color:var(--or)">05</span><b>Go-live</b><p>在客户专属服务器上开始运营。</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="cta" id="contact"><div class="wrap">
+ <div><h2 class="serif">在提案书之前，<br>先让您看到按贵司业务运转的界面。</h2><p>只需 30 分钟介绍业务方式，下次会议我们带来组装方案和预览界面。</p></div>
+ <div class="r"><a class="btn k" href="mailto:ted@moviqai.com?subject=moviq%20demo%20request">预约演示 <span class="mono">→</span></a><a class="mono" href="mailto:ted@moviqai.com">ted@moviqai.com</a></div>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="#top"><i></i>moviq</a><span>The New Standard in Logistics, Powered by AI</span><span class="mono">moviqai.co.kr · © 2026</span></div></footer>
+</template>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const FX=[];
+function stopFX(){FX.forEach(f=>f.stop());FX.length=0}
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(200,210,255,.9)');r.addColorStop(.35,'rgba(110,125,255,.3)');r.addColorStop(1,'rgba(110,125,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+function warehouse(cv,mode){
+ if(!window.THREE)return null;const T=THREE;let r;
+ try{r=new T.WebGLRenderer({canvas:cv,antialias:true})}catch(e){return null}
+ r.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
+ const BG=0x070a18,G=0x9aa8ff,sc=new T.Scene();sc.background=new T.Color(BG);sc.fog=new T.FogExp2(BG,mode==='hero'?.021:.009);
+ const cam=new T.PerspectiveCamera(mode==='hero'?50:30,1,.1,400);
+ const grid=new T.GridHelper(260,130,0x3d47a0,0x1a2046);grid.material.transparent=true;grid.material.opacity=.6;sc.add(grid);
+ const fl=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshBasicMaterial({color:0x080b19}));fl.rotation.x=-Math.PI/2;fl.position.y=-.03;sc.add(fl);
+ const rows=mode==='hero'?9:6,bays=mode==='hero'?18:11,lv=mode==='hero'?6:4,bw=2.4,bh=1.5,bd=1.5,pitch=bd*2+5;
+ const slots=[],lines=[];const e=new T.EdgesGeometry(new T.BoxGeometry(bw,bh,bd)).attributes.position.array;
+ for(let i=0;i<rows;i++)for(let s=-1;s<=1;s+=2)for(let j=0;j<bays;j++)for(let l=0;l<lv;l++){
+  const x=(i-(rows-1)/2)*pitch+s*bd*.52,y=bh*(l+.5),z=(j-(bays-1)/2)*bw;
+  for(let k=0;k<e.length;k+=3)lines.push(e[k]+x,e[k+1]+y,e[k+2]+z);
+  if(Math.random()>.16)slots.push([x,y,z])}
+ const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lines,3));
+ sc.add(new T.LineSegments(lg,new T.LineBasicMaterial({color:G,transparent:true,opacity:mode==='hero'?.34:.4})));
+ const inst=new T.InstancedMesh(new T.BoxGeometry(bw*.84,bh*.76,bd*.84),new T.MeshBasicMaterial({color:0xffffff}),slots.length);
+ const m=new T.Matrix4(),c=new T.Color(),base=[],hot=[];
+ slots.forEach((p,i)=>{m.makeTranslation(p[0],p[1]-.1,p[2]);inst.setMatrixAt(i,m);const v=.075+Math.random()*.07;base.push(v);c.setRGB(v*.8,v*.9,v*1.5);inst.setColorAt(i,c);if(Math.random()<.035)hot.push([i,Math.random()*6.28,.6+Math.random()*1.4])});
+ sc.add(inst);
+ const tex=glowTex(),agv=[];
+ for(let i=0;i<rows-1;i++){const g=new T.Group(),b=new T.Mesh(new T.BoxGeometry(1.3,.45,1.9),new T.MeshBasicMaterial({color:G}));b.position.y=.3;g.add(b);
+  const gl=new T.Mesh(new T.PlaneGeometry(9,9),new T.MeshBasicMaterial({map:tex,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));gl.rotation.x=-Math.PI/2;gl.position.y=.02;g.add(gl);
+  g.position.x=(i-(rows-2)/2)*pitch;g.userData={ph:Math.random()*6.28,sp:.12+Math.random()*.14};sc.add(g);agv.push(g)}
+ const N=mode==='hero'?700:300,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*rows*pitch*1.3;pp[i*3+1]=Math.random()*16;pp[i*3+2]=(Math.random()-.5)*bays*bw*1.5}
+ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
+ sc.add(new T.Points(pg,new T.PointsMaterial({color:G,size:.09,transparent:true,opacity:.55,blending:T.AdditiveBlending,depthWrite:false})));
+ let picker=null,path=null;
+ if(mode==='iso'){const pts=[],L=bays*bw/2+2;for(let i=0;i<rows-1;i++){const x=(i-(rows-2)/2)*pitch,a=i%2?L:-L;pts.push(new T.Vector3(x,.12,a),new T.Vector3(x,.12,-a))}
+  path=new T.CatmullRomCurve3(pts,false,'catmullrom',.02);
+  sc.add(new T.Line(new T.BufferGeometry().setFromPoints(path.getPoints(300)),new T.LineBasicMaterial({color:0xffffff})));
+  picker=new T.Mesh(new T.PlaneGeometry(7,7),new T.MeshBasicMaterial({map:tex,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));picker.rotation.x=-Math.PI/2;sc.add(picker)}
+ let mx=0,my=0,raf=0,W=0,H=0,t0=performance.now();let vis=true;const ob=new IntersectionObserver(e=>vis=e[0].isIntersecting);ob.observe(cv);
+ const mv=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5};addEventListener('pointermove',mv);
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function frame(){if(!vis&&W){raf=requestAnimationFrame(frame);return}const w=cv.clientWidth,h=cv.clientHeight;if(w&&h&&(w!==W||h!==H)){W=w;H=h;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  const t=(performance.now()-t0)/1000;
+  if(mode==='hero'){const a=t*.045+.6+mx*.25,R=50;cam.position.set(Math.sin(a)*R,13+Math.sin(t*.17)*2-my*3,Math.cos(a)*R);cam.lookAt(0,5,0)}
+  else{const a=.78+Math.sin(t*.12)*.12+mx*.1;cam.position.set(Math.sin(a)*52,40,Math.cos(a)*52);cam.lookAt(0,0,0)}
+  const L=bays*bw/2+4;agv.forEach(g=>{g.position.z=Math.sin(t*g.userData.sp+g.userData.ph)*L});
+  hot.forEach(h=>{const k=Math.pow(Math.sin(t*h[2]+h[1])*.5+.5,3),v=base[h[0]];c.setRGB(v*.8+k*.3,v*.9+k*.38,v*1.5+k*.85);inst.setColorAt(h[0],c)});inst.instanceColor.needsUpdate=true;
+  const p=pg.attributes.position;for(let i=0;i<N;i++){let y=p.getY(i)+.012;if(y>16)y=0;p.setY(i,y)}p.needsUpdate=true;
+  if(picker){const q=path.getPoint((t*.035)%1);picker.position.set(q.x,.2,q.z)}
+  r.render(sc,cam);if(!still)raf=requestAnimationFrame(frame)}
+ frame();
+ return{stop(){ob.disconnect();cancelAnimationFrame(raf);removeEventListener('pointermove',mv);r.dispose()}}
+}
+function startFX(){stopFX();document.querySelectorAll('canvas[data-fx]').forEach(cv=>{if(cv.closest('[hidden]'))return;const f=warehouse(cv,cv.dataset.fx);if(f)FX.push(f);else cv.classList.add('nofx')})}
+function countUp(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.querySelectorAll('.nums b').forEach(b=>{if(b.dataset.done)return;const m=b.textContent.match(/^([\d,]+)(.*)$/);if(!m)return;b.dataset.done=1;const end=+m[1].replace(/,/g,''),suf=m[2],t0=performance.now();
+ (function step(){const k=Math.min(1,(performance.now()-t0)/1400),v=Math.round(end*(1-Math.pow(1-k,3)));b.textContent=v.toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(step)})()})}
+
+const LANG={ko:'ko',en:'en',zh:'zh-CN'};let timer,cur='ko';
+const ORDER=['all','home','home','home','platform','platform','tms','tms','copilot','platform','home','wms','wms','steps','all','all'];
+const IDTAB={fwd:'fwd',top:'home',suite:'home',how:'platform',core:'wms',wms:'wms',demo:'tms',call:'tms',car:'copilot',steps:'steps'};
+const NAVTAB=['home','fwd','wms','tms','copilot','platform','steps'];
+const T={
+ko:{nav:['홈','모빅 포워딩','모빅 WMS','모빅 TMS','모빅 비서','플랫폼','도입'],h2:'퍼스트 마일부터 라스트 마일까지.<br>중심에는 재고가 있다.',
+ core:'INVENTORY CORE — 하나의 재고 원장이 세 구간을 잇습니다',
+ miles:[['fwd','FIRST MILE','모빅 포워딩','수입 화물의 선적·통관 일정. 도착 예정이 입고예정으로 이어집니다.'],['wms','MIDDLE MILE','모빅 WMS','입고, 재고, 출고, 재고조사. 모든 흐름이 이 원장을 지납니다.'],['tms','LAST MILE','모빅 TMS · 모빅 비서','설치배송·택배 배차, AI 해피콜, 차량 AI 비서.']],
+ fwd:{pill:'모빅 포워딩 (ForwardShift) · FIRST MILE',h2:'배가 뜨는 순간부터<br>재고로 잡힌다.',sub:'수입 화물의 선적, 입항, 통관 일정을 한 화면에서 봅니다. 도착 예정은 그대로 창고의 입고예정이 됩니다.',pts:[['선적 · 통관','B/L 단위 일정과 서류, 통관 진행 상태'],['입고예정 연결','도착 예정 물량이 모빅 WMS 입고예정으로'],['한 번의 입력','포워딩에서 넣은 품목·수량을 창고가 다시 치지 않습니다']],title:'B/L MVQ-2612-0031 · 안마의자 120대',rows:[['선적','상하이 · 12/14','완료'],['입항','인천항 · 12/19','완료'],['통관','수입신고 수리','진행 중'],['창고 입고예정','인천 서구 센터 · 12/23','예정']],cap:'예시 화면 · 화물 정보는 가상입니다'},more:'자세히 →',
+ cards:[['wms','WAREHOUSE','모빅 WMS','입고부터 재고, 출고, 재고조사, 청구까지. 창고 작업자 앱 포함.'],['tms','DELIVERY · INSTALLATION','모빅 TMS','설치배송과 택배 배차. AI 배차와 똑똑콜이 들어 있습니다.'],['copilot','IN-VEHICLE AI','모빅 비서','기사님 차량 화면의 AI 비서. 기아 PBV와 실증을 준비하고 있습니다.']],
+ pills:['모빅 TMS · AI DISPATCH','모빅 TMS · VOICE AI','모빅 비서 · IN-VEHICLE AI'],
+ wms:{pill:'모빅 WMS',h2:'재고가 맞는 창고.<br>그게 전부다.',sub:'입고, 적치, 피킹, 출고, 재고조사가 창고 작업자 앱과 한 원장으로 움직입니다. 시리얼·로트·파렛트 단위로 추적합니다.',pts:[['입고 · 출고','발주입고, 웨이브 피킹, 검수, 상차, 반품'],['재고','시리얼·로트·파렛트(LPN) 추적, 재고조사, 일자별 수불'],['현장 · 청구','창고 작업자 앱, 라벨 출력, 도크 예약, 창고 청구']],cap:'예시 화면'}},
+en:{nav:['Home','Forwarding','WMS','TMS','Copilot','Platform','Onboarding'],h2:'First mile to last mile.<br>Inventory at the center.',
+ core:'INVENTORY CORE — one stock ledger connects all three legs',
+ miles:[['fwd','FIRST MILE','Moviq Forwarding','Shipping and customs schedules for import cargo. ETAs flow into expected receipts.'],['wms','MIDDLE MILE','Moviq WMS','Receiving, inventory, shipping, stock counts. Every flow passes through this ledger.'],['tms','LAST MILE','Moviq TMS · Moviq Copilot','Installation and parcel dispatch, AI pre-visit calls, the in-vehicle AI assistant.']],
+ fwd:{pill:'MOVIQ FORWARDING (ForwardShift) · FIRST MILE',h2:'It counts as stock<br>the moment the ship sails.',sub:'Shipment, port arrival and customs schedules for import cargo on one screen. The ETA becomes the warehouse\'s expected receipt as-is.',pts:[['Shipping · customs','Schedules and documents per B/L, customs status'],['Linked to receiving','Inbound volume flows into Moviq WMS expected receipts'],['Enter once','Items and quantities keyed in forwarding are never retyped at the warehouse']],title:'B/L MVQ-2612-0031 · 120 massage chairs',rows:[['Shipped','Shanghai · Dec 14','Done'],['Port arrival','Incheon · Dec 19','Done'],['Customs','Import declaration accepted','In progress'],['Expected receipt','Incheon Seo-gu DC · Dec 23','Planned']],cap:'Sample screen · cargo details are fictional'},more:'Learn more →',
+ cards:[['wms','WAREHOUSE','Moviq WMS','Inbound to inventory, outbound, stock counts and billing — with the warehouse worker app.'],['tms','DELIVERY · INSTALLATION','Moviq TMS','Dispatch for installation delivery and parcel. AI Dispatch and TokTok Call included.'],['copilot','IN-VEHICLE AI','Moviq Copilot','The AI assistant on the driver\'s in-vehicle display. A pilot with Kia PBV is in preparation.']],
+ pills:['MOVIQ TMS · AI DISPATCH','MOVIQ TMS · VOICE AI','MOVIQ COPILOT · IN-VEHICLE AI'],
+ wms:{pill:'MOVIQ WMS',h2:'A warehouse where the stock<br>is right. That\'s it.',sub:'Receiving, putaway, picking, shipping and stock counts run on one ledger with the worker app. Tracked by serial, lot and pallet.',pts:[['Inbound · outbound','PO receiving, wave picking, inspection, loading, returns'],['Inventory','Serial, lot and pallet (LPN) tracking, stock counts, daily movements'],['Floor · billing','Worker app, label printing, dock scheduling, warehouse billing']],cap:'Sample screen'}},
+zh:{nav:['首页','Moviq 货代','Moviq WMS','Moviq TMS','Moviq 助手','平台','导入'],h2:'从首公里到最后一公里。<br>核心是库存。',
+ core:'INVENTORY CORE — 一本库存台账贯通三段',
+ miles:[['fwd','FIRST MILE','Moviq 货代','进口货物的装船与清关日程，预计到货直接衔接预计入库。'],['wms','MIDDLE MILE','Moviq WMS','入库、库存、出库、盘点，所有流程都经过这本台账。'],['tms','LAST MILE','Moviq TMS · Moviq 助手','送装与快递派车、AI 预约电话、车载 AI 助手。']],
+ fwd:{pill:'MOVIQ 货代 (ForwardShift) · FIRST MILE',h2:'船一离港，<br>就已计入库存。',sub:'进口货物的装船、到港、清关日程一屏掌握，预计到货直接成为仓库的预计入库。',pts:[['装船 · 清关','按提单管理日程与单证、清关进度'],['联动预计入库','到货量直接进入 Moviq WMS 预计入库'],['一次录入','货代录入的品项和数量，仓库无需重复输入']],title:'提单 MVQ-2612-0031 · 按摩椅 120 台',rows:[['装船','上海 · 12/14','完成'],['到港','仁川港 · 12/19','完成'],['清关','进口申报已受理','进行中'],['预计入库','仁川西区仓 · 12/23','预计']],cap:'示例画面 · 货物信息为虚构'},more:'了解更多 →',
+ cards:[['wms','WAREHOUSE','Moviq WMS','从入库到库存、出库、盘点、计费，含仓库作业员 App。'],['tms','DELIVERY · INSTALLATION','Moviq TMS','送装与快递派车，内含 AI 派车和 TokTok Call。'],['copilot','IN-VEHICLE AI','Moviq 助手','司机车载屏上的 AI 助手，正与起亚 PBV 筹备实证。']],
+ pills:['MOVIQ TMS · AI DISPATCH','MOVIQ TMS · VOICE AI','MOVIQ 助手 · IN-VEHICLE AI'],
+ wms:{pill:'MOVIQ WMS',h2:'库存准确的仓库。<br>仅此而已。',sub:'入库、上架、拣货、出库、盘点，与作业员 App 共用同一台账，按序列号、批次、托盘追踪。',pts:[['入库 · 出库','采购入库、波次拣货、检验、装车、退货'],['库存','序列号、批次、托盘（LPN）追踪，盘点，日收发存'],['现场 · 计费','作业员 App、标签打印、月台预约、仓储计费']],cap:'示例画面'}}};
+
+const H={
+ko:{eb:'THE LOGISTICS SYSTEM BUILDER',h1:'물류 시스템을<br><em>만드는</em> 플랫폼.',lede:'쇼핑몰을 직접 만들듯, 우리 회사 물류 시스템도 직접 만듭니다. 업종을 고르면 필요한 모듈이 조립되고, 회사 규칙은 설정과 AI로 맞춥니다. 포워딩부터 창고, 배송까지 3일이면 돌아갑니다.',q:'어떤 물류를 하시나요?',suf:'개 모듈 · 조립 3일',note:'예시 구성',
+ pre:[['설치배송',['주문 관리','WMS','설치배송 배차','AI 배차','똑똑콜','기사 정산','기사 앱']],['3PL 창고',['발주입고','재고 관리','출고 웨이브','재고조사','라벨 출력','창고 청구','작업자 앱']],['포워딩',['통합 운임','견적','부킹','선적 일정','정산']],['온라인 판매자',['주문 수집','재고 관리','택배 운송장','반품','Open API']]]},
+en:{eb:'THE LOGISTICS SYSTEM BUILDER',h1:'The platform that<br><em>builds</em> logistics systems.',lede:'The way you build an online store yourself, you build your own logistics system. Pick your business and the modules assemble; company rules are fitted with configuration and AI. Forwarding, warehouse and delivery — running in three days.',q:'What do you run?',suf:' modules · assembled in 3 days',note:'Sample configuration',
+ pre:[['Installation delivery',['Order management','WMS','Installation dispatch','AI Dispatch','TokTok Call','Driver settlement','Driver app']],['3PL warehouse',['PO receiving','Inventory','Outbound waves','Stock count','Label printing','Warehouse billing','Worker app']],['Forwarding',['Unified rates','Quotation','Booking','Shipping schedule','Settlement']],['Online seller',['Order collection','Inventory','Parcel waybills','Returns','Open API']]]},
+zh:{eb:'THE LOGISTICS SYSTEM BUILDER',h1:'搭建物流系统的<br><em>平台。</em>',lede:'像自己开网店一样，自己搭建企业的物流系统。选择业态，所需模块即自动组装，企业规则用配置和 AI 适配。从货代到仓储、配送，3 天即可运行。',q:'您做哪种物流？',suf:' 个模块 · 3 天组装',note:'示例配置',
+ pre:[['送装配送',['订单管理','WMS','送装派车','AI 派车','TokTok Call','司机结算','司机 App']],['3PL 仓储',['采购入库','库存管理','出库波次','盘点','标签打印','仓储计费','作业员 App']],['货代',['统一运价','报价','订舱','船期','结算']],['线上卖家',['订单采集','库存管理','快递运单','退货','Open API']]]}};
+Object.assign(T.ko,{core:'BOOKING → INVENTORY → DELIVERY — 부킹에서 시작해 재고를 거쳐 고객 문 앞까지'});T.ko.miles[0][3]='운임 비교, 견적, 부킹. 포워더의 첫 구간을 다룹니다.';
+Object.assign(T.ko.fwd,{h2:'운임 비교부터 부킹까지,<br>한 화면에서.',sub:'포워더가 선사·구간별 운임을 한곳에 모아 비교하고, 견적을 내고, 부킹으로 넘깁니다. 엑셀과 메일로 흩어져 있던 운임 데이터를 AI가 정리합니다.',pts:[['통합 운임','선사·구간별 운임을 한 화면에서 비교'],['견적 · 부킹','운임에서 견적, 견적에서 부킹으로 이어지는 흐름'],['AI 정리','메일·엑셀로 받은 운임표를 AI가 읽어 반영']],title:'부킹 BK-2612-0031 · 부산 → LA',rows:[['운임 비교','선사 3곳 · 40HC','완료'],['견적','USD 2,140 / 40HC','완료'],['부킹','선사 확정 · 12/27 출항','진행 중'],['선적','B/L 발행 대기','예정']],cap:'예시 화면 · 운임과 화물 정보는 가상입니다'});
+Object.assign(T.en,{core:"BOOKING → INVENTORY → DELIVERY — from booking, through stock, to the customer's door"});T.en.miles[0][3]="Rate comparison, quotation, booking. The forwarder's first leg.";
+Object.assign(T.en.fwd,{h2:'From rate comparison<br>to booking, on one screen.',sub:'Forwarders gather carrier and lane rates in one place, compare, quote and move to booking. Rate data scattered across spreadsheets and email is organized by AI.',pts:[['Unified rates','Compare carrier and lane rates on one screen'],['Quote · booking','Rates flow into quotes, quotes into bookings'],['AI intake','Rate sheets received by email or Excel are read by AI']],title:'Booking BK-2612-0031 · Busan → Los Angeles',rows:[['Rate comparison','3 carriers · 40HC','Done'],['Quotation','USD 2,140 / 40HC','Done'],['Booking','Carrier confirmed · sails Dec 27','In progress'],['Shipment','Awaiting B/L','Planned']],cap:'Sample screen · rates and cargo are fictional'});
+Object.assign(T.zh,{core:'BOOKING → INVENTORY → DELIVERY — 从订舱出发，经库存，到客户门口'});T.zh.miles[0][3]='运价比较、报价、订舱，货代的第一段。';
+Object.assign(T.zh.fwd,{h2:'从运价比较到订舱，<br>一屏完成。',sub:'货代把各船公司、各航线的运价汇集一处，比较、报价并转入订舱。散落在 Excel 和邮件里的运价数据由 AI 整理。',pts:[['统一运价','一屏比较各船公司、各航线运价'],['报价 · 订舱','运价到报价、报价到订舱一气呵成'],['AI 录入','邮件、Excel 收到的运价表由 AI 读取']],title:'订舱 BK-2612-0031 · 釜山 → 洛杉矶',rows:[['运价比较','3 家船公司 · 40HC','完成'],['报价','USD 2,140 / 40HC','完成'],['订舱','船公司已确认 · 12/27 开船','进行中'],['装船','待签发提单','预计']],cap:'示例画面 · 运价与货物为虚构'});
+
+T.ko.h2='수입 부킹부터 고객 집 설치까지,<br>물류 전 구간을 하나의 시스템으로 잇습니다.';
+Object.assign(T.ko.wms,{h2:'실물과 시스템의 재고가 맞아야<br>창고가 돌아갑니다.',sub:'입고, 적치, 피킹, 출고, 재고조사가 창고 작업자 앱과 하나의 재고 원장으로 움직입니다. 시리얼·로트·파렛트 단위로 추적하기 때문에 "시스템에는 있는데 선반에는 없는" 상황을 줄입니다. 작업자는 휴대폰 앱에서 바코드를 찍으며 일하고, 사무실은 같은 숫자를 바로 봅니다.'});
+T.ko.fwd.h2='선사별 운임 비교부터 견적, 부킹까지<br>한 화면에서 처리합니다.';
+T.en.h2='From import booking to in-home installation,<br>one system connects every leg.';
+Object.assign(T.en.wms,{h2:'A warehouse only runs when physical stock<br>and system stock match.',sub:'Receiving, putaway, picking, shipping and stock counts run on one stock ledger together with the worker app. Tracking by serial, lot and pallet cuts down the "it\'s in the system but not on the shelf" problem. Workers scan barcodes on their phones while the office sees the same numbers right away.'});
+T.en.fwd.h2='Carrier rate comparison, quotation and booking,<br>handled on one screen.';
+T.zh.h2='从进口订舱到上门安装，<br>用一套系统贯通物流全程。';
+Object.assign(T.zh.wms,{h2:'实物库存与系统库存一致，<br>仓库才能运转。',sub:'入库、上架、拣货、出库、盘点，与作业员 App 共用同一本库存台账。按序列号、批次、托盘追踪，减少“系统里有、货架上没有”的情况。作业员用手机 App 扫码作业，办公室随时看到同样的数字。'});
+T.zh.fwd.h2='各船公司运价比较、报价、订舱，<br>在一个界面完成。';
+const SOL=['fwd','wms','tms','copilot'];
+function mark(t){document.querySelectorAll('.links a[data-tab]').forEach(a=>a.classList.toggle('act',a.dataset.tab===t));const d=document.querySelector('.dd');if(d)d.classList.toggle('act',SOL.includes(t))}
+function tab(t,smooth=true){
+ if(!NAVTAB.includes(t))t='home';
+ const el=document.querySelector('#app>[data-tab="'+t+'"]');
+ const y=t==='home'||!el?0:el.getBoundingClientRect().top+scrollY-66;
+ scrollTo({top:y,behavior:smooth?'smooth':'auto'});mark(t);
+ try{history.replaceState(null,'','#'+t)}catch(e){}
+}
+let spyT=0;addEventListener('scroll',()=>{if(spyT)return;spyT=requestAnimationFrame(()=>{spyT=0;let cur='home';document.querySelectorAll('#app>[data-tab]').forEach(el=>{const k=el.dataset.tab;if(NAVTAB.includes(k)&&el.getBoundingClientRect().top<=140)cur=k});mark(cur)})},{passive:true});
+function render(l,t){
+ cur=l;document.documentElement.lang=LANG[l];
+ const app=document.getElementById('app');
+ app.innerHTML=document.getElementById('t-'+l).innerHTML;
+ [...app.children].forEach((el,i)=>el.dataset.tab=ORDER[i]||'all');
+ const t0=T[l];
+ const hd=app.querySelector('header#top'),h0=H[l];
+ hd.querySelector('.eyebrow').textContent=h0.eb;hd.querySelector('h1').innerHTML=h0.h1;hd.querySelector('.lede').textContent=h0.lede;
+ hd.querySelector('.ctas').insertAdjacentHTML('beforebegin',`<div class="bld"><div class="bq mono">${h0.q}</div><div class="bchips">${h0.pre.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('')}</div><div class="bout"></div><div class="bres mono"></div></div>`);
+ const bout=hd.querySelector('.bout'),bres=hd.querySelector('.bres'),pick=i=>{hd.querySelectorAll('.bchips button').forEach((b,k)=>b.classList.toggle('on',k===i));const m=h0.pre[i][1];bout.innerHTML=m.map((x,k)=>`<span style="animation-delay:${k*70}ms">${x}</span>`).join('');bres.textContent=m.length+h0.suf+'  ·  '+h0.note};
+ hd.querySelectorAll('.bchips button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(0);
+ hd.insertAdjacentHTML('afterbegin','<canvas class="bg3d" data-fx="hero" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div><div class="side mono" aria-hidden="true">FIRST MILE — MIDDLE MILE — LAST MILE</div><div class="edition mono" aria-hidden="true">N°01 · 2027 · SEOUL / INCHEON</div>');
+ const links=document.querySelector('.links'),as=[...links.querySelectorAll('a[href^="#"]:not(.cta)')];
+ const ex=as[0].cloneNode(true);links.insertBefore(ex,as[1]);as.splice(1,0,ex);
+ as.forEach((a,i)=>{a.dataset.tab=NAVTAB[i];a.setAttribute('href','#'+NAVTAB[i]);a.textContent=t0.nav[i]});
+ app.querySelector('#suite h2').innerHTML=t0.h2;
+ const su=app.querySelector('#suite .suite');su.classList.add('s3');
+ su.innerHTML=t0.miles.map((c,i)=>`<a href="#${c[0]}" data-tab="${c[0]}" class="${i==1?'mid':''}"><span class="mono">${c[1]}</span><h3>${c[2]}</h3><p>${c[3]}</p><i>${t0.more}</i></a>`).join('');
+ const cb=document.createElement('div');cb.className='corebar mono rv';cb.textContent=t0.core;su.after(cb);
+ const f=document.createElement('section');f.className='band';f.id='fwd';f.dataset.tab='fwd';
+ f.innerHTML=`<div class="wrap"><div class="pb rv"><div><span class="pill">${t0.fwd.pill}</span><h2 class="serif">${t0.fwd.h2}</h2><p class="sub">${t0.fwd.sub}</p><div class="pts">${t0.fwd.pts.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div></div><div class="vis"><div class="win big"><div class="bar"><i></i><i></i><i></i><span>moviq · forwarding</span></div><svg class="route" viewBox="0 0 600 110" aria-hidden="true"><path id="rt" d="M40 84 Q300 -30 560 84" fill="none" stroke="#4453F5" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="40" cy="84" r="5" fill="#4453F5"/><circle cx="560" cy="84" r="5" fill="#4453F5"/><text x="40" y="104" text-anchor="middle">PUS</text><text x="560" y="104" text-anchor="middle">LAX</text><circle r="7" fill="#4453F5"><animateMotion dur="7s" repeatCount="indefinite" path="M40 84 Q300 -30 560 84"/></circle><circle r="14" fill="#4453F5" opacity=".18"><animateMotion dur="7s" repeatCount="indefinite" path="M40 84 Q300 -30 560 84"/></circle></svg><div class="ship"><b>${t0.fwd.title}</b>${t0.fwd.rows.map((r,i)=>`<div class="${i<2?'dn':i==2?'now':''}"><em></em><span>${r[0]}</span><span>${r[1]}</span><u class="tag ${i==2?'f':''}">${r[2]}</u></div>`).join('')}</div></div><p class="cap">${t0.fwd.cap}</p></div></div></div>`;
+ app.insertBefore(f,app.children[11]);
+ [['#demo',0],['#call',1],['#car',2]].forEach(([q,i])=>{const p=app.querySelector(q+' .pill');if(p)p.textContent=t0.pills[i]});
+ const w=document.createElement('section');w.className='band k';w.id='wms';w.dataset.tab='wms';
+ w.innerHTML=`<div class="wrap"><div class="pb rv"><div><span class="pill">${t0.wms.pill}</span><h2 class="serif">${t0.wms.h2}</h2><p class="sub">${t0.wms.sub}</p><div class="pts">${t0.wms.pts.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div></div><div class="vis"><p class="cap">${t0.wms.cap}</p></div></div></div>`;
+ w.querySelector('.vis').insertAdjacentHTML('afterbegin','<canvas class="c3d" data-fx="iso" aria-hidden="true"></canvas>');w.querySelector('.cap').style.color='var(--dm)';
+ app.insertBefore(w,app.querySelector('#core'));
+ const ch=[...app.children];ch[1].dataset.tab=ch[2].dataset.tab='home';app.querySelector('#suite').dataset.tab='suite';app.querySelector('.nums').closest('section').dataset.tab='nums';
+ const seq=['home','suite','fwd','wms','tms','copilot','platform','nums','steps'],last=ch.filter(e=>e.id==='contact'||e.tagName==='FOOTER');
+ seq.forEach(k=>ch.filter(e=>e.dataset.tab===k).forEach(e=>app.insertBefore(e,last[0])));
+ const dd=document.createElement('span');dd.className='dd';dd.innerHTML='<button type="button">'+({ko:'솔루션',en:'Solutions',zh:'解决方案'})[l]+'</button><span class="dd-menu"></span>';
+ links.insertBefore(dd,as[1]);as.slice(1,5).forEach(x=>dd.querySelector('.dd-menu').appendChild(x));
+ const lg=links.querySelector('.lang');if(lg)links.parentNode.appendChild(lg);
+ app.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href').slice(1);e.preventDefault();
+  if(id==='contact'){document.getElementById('contact').scrollIntoView({behavior:'smooth'});return}
+  tab(a.dataset.tab||IDTAB[id]||'home')}));
+ app.querySelectorAll('.pb h2').forEach(h=>h.innerHTML=h.innerHTML.replace(/<br>/g,' '));
+ document.querySelectorAll('.lang a').forEach(a=>{a.classList.toggle('on',a.dataset.l===l);a.onclick=()=>render(a.dataset.l,(location.hash||'#home').slice(1));a.onkeydown=e=>{if(e.key==='Enter')a.onclick()}});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ clearInterval(timer);
+ const st=[...document.querySelectorAll('#callscr .st')],tm=document.getElementById('calltm');
+ if(st.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  st.forEach(e=>e.style.transition='opacity .4s,transform .4s');let n=0;
+  const show=k=>st.forEach((e,i)=>{e.style.opacity=i<k?1:0;e.style.transform=i<k?'none':'translateY(8px)'});
+  timer=setInterval(()=>{n=(n+1)%20;show(Math.min(st.length,Math.floor(n/3)+1));tm.textContent=tm.dataset.p+' 00:'+String(n*3+4).padStart(2,'0')},1000);show(1)}
+ try{localStorage.setItem('moviq-lang',l)}catch(e){}
+ const ft=app.querySelector('footer .wrap');if(ft)ft.insertAdjacentHTML('beforeend','<span class="corp">'+({ko:'(주)엘시에스 · 인천 서구 북항단지로 91, 4층 · ted@moviqai.com',en:'LCS Co., Ltd. · 91 Bukhangdanji-ro, Seo-gu, Incheon, Korea · ted@moviqai.com',zh:'LCS Co., Ltd. · 韩国仁川广域市西区北港团地路 91 号 4 层 · ted@moviqai.com'})[l]+'</span>');
+ startFX();
+ const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp();nio.disconnect()}}),{threshold:.3});const nm=app.querySelector('.nums');if(nm)nio.observe(nm);
+ if(t&&t!=='home')setTimeout(()=>tab(t,false),60);else mark('home');
+}
+let l0='ko';try{l0=localStorage.getItem('moviq-lang')||'ko'}catch(e){}
+render(LANG[l0]?l0:'ko',(location.hash||'#home').slice(1));
+
+
+</script>
+</body>
+</html>
