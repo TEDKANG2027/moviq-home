@@ -199,7 +199,8 @@ h1 em{font-style:normal;color:var(--or)}
 h1{font-size:clamp(38px,4.6vw,72px)!important;line-height:1.15!important}h2{font-size:clamp(30px,3.6vw,52px)}.btn,.btn:hover,.links .cta:hover,.kp div.hot,.kp div.hot span,.car .al,.tick,section.cta,section.cta a.mono{color:#fff}
 .btn:hover{background:#0A5A41}.car .al u{background:#fff;color:var(--ink)}.btn.k{background:#fff;color:var(--ink)}.btn.k:hover{background:var(--ink);color:#fff}
 .tools div{padding:18px 20px}.tools b{margin:4px 0 0}
-</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
 <style>
 html[lang=en] h2{text-wrap:balance}html[lang=en] .tb div{font-size:10px}
 html[lang=zh-CN] body{word-break:normal;line-break:strict;font-family:"IBM Plex Sans KR","Noto Sans SC",system-ui,sans-serif}
@@ -302,6 +303,51 @@ header#top .bg3d.nofx{background:radial-gradient(120% 80% at 70% 30%,#232c78 0%,
 nav{background:rgba(245,246,250,.94)!important}.dd-menu{background:#fff}.links .cta{background:var(--ink);color:#fff}.links .cta:hover{background:var(--or)!important;color:#fff}.suite a.mid{background:var(--ink)}.lang a.on{background:var(--ink)}footer{background:#070A18}
 .btn{background:var(--or)!important;color:#fff!important}.btn.k{background:#fff!important;color:#0B1020!important}
 footer .wrap{flex-wrap:wrap}.corp{flex-basis:100%;font-size:12px;color:var(--dm);margin-top:16px;padding-top:16px;border-top:1px solid var(--dr)}
+
+/* ---- v4: neutral grotesk direction ---- */
+:root{--ink:#0B1020;--paper:#F5F6FA;--or:#4453F5;--or2:#AAB4FF;--rule:#D3D7E4;--mute:#646B84;--dt:#F5F6FA;--dm:#9BA3BF;--dr:#262D4A}
+body,.serif,h1,h2,h3,.nums b,.kp b,.award b,.suite.s3 h3,html[lang=zh-CN] body,html[lang=zh-CN] .serif,html[lang=zh-CN] .nums b,html[lang=zh-CN] .kp b,html[lang=zh-CN] .award b{font-family:"Pretendard","IBM Plex Sans KR","Noto Sans SC",system-ui,sans-serif!important}
+body{background:var(--paper);color:var(--ink)}
+h1,h2{font-weight:600!important;letter-spacing:-.035em!important}
+h2{font-size:clamp(28px,3.3vw,50px)!important;line-height:1.22!important}
+.pb h2{font-size:clamp(24px,2.5vw,38px)!important;line-height:1.26!important}
+.nums b{font-weight:600;letter-spacing:-.04em}
+header#top{background:#070A18}
+header#top h1{color:#7F88BC;font-size:clamp(46px,8.6vw,140px)!important;line-height:1.02!important;letter-spacing:-.055em!important}
+html[lang=en] header#top h1{font-size:clamp(40px,7vw,116px)!important}
+header#top .veil{background:linear-gradient(90deg,rgba(7,10,24,.9) 0%,rgba(7,10,24,.45) 46%,rgba(7,10,24,0) 75%),linear-gradient(0deg,rgba(7,10,24,.94) 0%,rgba(7,10,24,0) 42%)}
+header#top .eyebrow{color:#AAB4FF}
+nav{position:fixed!important;top:0;left:0;right:0;background:transparent!important;border:0!important;padding:14px var(--pad) 0;z-index:50;backdrop-filter:none!important}
+nav .wrap{background:rgba(14,18,40,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;padding:0 18px!important;border-radius:3px}
+nav .logo,.links a,.dd>button{color:#fff}nav .logo small{color:#9BA3BF}nav .logo i{background:#fff}
+.links a[data-tab].act,.dd.act>button{color:#fff;border-color:#fff}
+.links .cta{background:#4453F5;color:#fff}.links .cta:hover{background:#5d6aff!important;color:#fff!important}
+.lang{border-color:rgba(255,255,255,.4)}.lang a{color:#fff}.lang a.on{background:#fff;color:#0B1020}
+.dd-menu{background:#121836;border-color:#262D4A}.dd-menu a{color:#fff}.dd-menu a:hover,.dd-menu a.act{background:#fff;color:#0B1020!important}
+@media(max-width:760px){.dd-menu a:hover,.dd-menu a.act{background:none;color:#fff!important}}
+.btn{background:#4453F5!important;color:#fff!important}.btn:hover{background:#5d6aff!important}
+.btn.k{background:#fff!important;color:#0B1020!important}
+.tick{background:#121836;color:#F5F6FA;border:0}
+.corebar{background:linear-gradient(100deg,#121836 0%,#121836 40%,#3d47a0 50%,#121836 60%,#121836 100%);background-size:260% 100%;border-color:#121836}
+section.cta{background:#070A18;color:#fff}footer{background:#070A18}
+.kp div.hot{background:#0B1020;border-color:#0B1020}.car .al{background:#F5F6FA;color:#0B1020}.car .al u{background:#0B1020;color:#fff}
+.pill{color:inherit}.band.k .pill{color:#fff}.award b{color:#fff}.dark td:last-child{color:#AAB4FF}
+.suite a.mid{background:#121836}.suite a.mid .mono{color:#9BA3BF}.suite.s3 a+a::before{color:var(--ink);border-color:var(--ink)}
+.rows .n{color:var(--mute)!important}
+.top{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:600}.top .mono{display:none}
+#app>section.band{background:#121836!important;color:#F5F6FA;margin:0 var(--pad) 20px!important;padding:clamp(28px,4vw,56px) 0 0!important;border-radius:4px;overflow:hidden}
+#app>section.band>.wrap{padding:0 clamp(20px,3.4vw,48px);max-width:none}
+#app>section.s+section.band,#app>section.dark+section.band{margin-top:clamp(40px,5vw,72px)!important}
+#app>section.band+section.s{padding-top:clamp(64px,8vw,112px)}
+#call .top{display:none}
+.band.k .cap{color:var(--dm)!important}.band.k video{border:1px solid #262D4A}
+.c3d{box-shadow:0 0 0 1px #262D4A;border-radius:2px}
+.win .bar{background:#E4E7F2}.dash aside{background:#F1F3FA}
+.pfoot{margin-top:clamp(36px,5vw,72px);border-top:1px solid #3d47a0;padding-top:16px}
+.pcap{display:grid;grid-template-columns:1.1fr 1.2fr 1.7fr;gap:24px;font-weight:600;font-size:10.5px;line-height:1.5;letter-spacing:.15em;text-transform:uppercase;color:#F5F6FA}
+.pmark{font-weight:600;letter-spacing:-.06em;line-height:1;white-space:nowrap;margin:8px 0 0;padding-bottom:.06em;color:#fff}
+@media(max-width:760px){.pcap{grid-template-columns:1fr;gap:6px}}
+.pmark{color:#AAB4FF}.kp div.hot{background:#4453F5;border-color:#4453F5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body>
@@ -981,6 +1027,7 @@ function render(l,t){
  const f=document.createElement('section');f.className='band';f.id='fwd';f.dataset.tab='fwd';
  f.innerHTML=`<div class="wrap"><div class="pb rv"><div><span class="pill">${t0.fwd.pill}</span><h2 class="serif">${t0.fwd.h2}</h2><p class="sub">${t0.fwd.sub}</p><div class="pts">${t0.fwd.pts.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div></div><div class="vis"><div class="win big"><div class="bar"><i></i><i></i><i></i><span>moviq · forwarding</span></div><svg class="route" viewBox="0 0 600 110" aria-hidden="true"><path id="rt" d="M40 84 Q300 -30 560 84" fill="none" stroke="#4453F5" stroke-width="1.5" stroke-dasharray="3 7"/><circle cx="40" cy="84" r="5" fill="#4453F5"/><circle cx="560" cy="84" r="5" fill="#4453F5"/><text x="40" y="104" text-anchor="middle">PUS</text><text x="560" y="104" text-anchor="middle">LAX</text><circle r="7" fill="#4453F5"><animateMotion dur="7s" repeatCount="indefinite" path="M40 84 Q300 -30 560 84"/></circle><circle r="14" fill="#4453F5" opacity=".18"><animateMotion dur="7s" repeatCount="indefinite" path="M40 84 Q300 -30 560 84"/></circle></svg><div class="ship"><b>${t0.fwd.title}</b>${t0.fwd.rows.map((r,i)=>`<div class="${i<2?'dn':i==2?'now':''}"><em></em><span>${r[0]}</span><span>${r[1]}</span><u class="tag ${i==2?'f':''}">${r[2]}</u></div>`).join('')}</div></div><p class="cap">${t0.fwd.cap}</p></div></div></div>`;
  app.insertBefore(f,app.children[11]);
+ {const cv=app.querySelector('#car .vis .car');if(cv)cv.outerHTML='<video src="moviq-onroad.mp4" poster="onroad-poster.jpg" autoplay muted loop playsinline controls preload="metadata" style="width:100%;display:block" aria-label="On-Road in-vehicle assistant demo"></video>'}
  [['#demo',0],['#call',1],['#car',2]].forEach(([q,i])=>{const p=app.querySelector(q+' .pill');if(p)p.textContent=t0.pills[i]});
  const w=document.createElement('section');w.className='band k';w.id='wms';w.dataset.tab='wms';
  w.innerHTML=`<div class="wrap"><div class="pb rv"><div><span class="pill">${t0.wms.pill}</span><h2 class="serif">${t0.wms.h2}</h2><p class="sub">${t0.wms.sub}</p><div class="pts">${t0.wms.pts.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div></div><div class="vis"><p class="cap">${t0.wms.cap}</p></div></div></div>`;
@@ -996,6 +1043,8 @@ function render(l,t){
   const id=a.getAttribute('href').slice(1);e.preventDefault();
   if(id==='contact'){document.getElementById('contact').scrollIntoView({behavior:'smooth'});return}
   tab(a.dataset.tab||IDTAB[id]||'home')}));
+ const PM={fwd:['Moviq Forwarding',['First mile','Built on → Unified rates → Booking','From rate comparison to booking, on one screen']],wms:['Moviq WMS',['Middle mile','Built on → One stock ledger → Worker app','Receiving, putaway, picking, shipping and counts on the same numbers']],demo:['Moviq TMS',['Last mile','Built on → AI dispatch → Human approval','An hour of morning dispatch, reduced to one approval']],call:['TokTok Call',['Voice AI','Built on → Order data → Dispatch rules','Pre-visit calls placed by AI, logged to the order']],car:['Moviq Copilot',['In-vehicle agent','Built on → PBV display → Driver approval','Arrival and delay notices prepared from the driver seat']]};
+ Object.entries(PM).forEach(([id,[m,c]])=>{const sec=app.querySelector('#'+id);if(!sec)return;sec.classList.add('band','k');sec.classList.remove('s');const w=sec.querySelector('.wrap');w.insertAdjacentHTML('beforeend','<div class="pfoot"><div class="pcap">'+c.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="pmark" style="font-size:min('+(150/m.length).toFixed(1)+'vw,230px)">'+m+'</div></div>')});
  app.querySelectorAll('.pb h2').forEach(h=>h.innerHTML=h.innerHTML.replace(/<br>/g,' '));
  document.querySelectorAll('.lang a').forEach(a=>{a.classList.toggle('on',a.dataset.l===l);a.onclick=()=>render(a.dataset.l,(location.hash||'#home').slice(1));a.onkeydown=e=>{if(e.key==='Enter')a.onclick()}});
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
