@@ -1120,6 +1120,7 @@ function render(l,t){
  Object.entries(PM).forEach(([id,[m,c]])=>{const sec=app.querySelector('#'+id);if(!sec)return;sec.classList.add('band','k');sec.classList.remove('s');const w=sec.querySelector('.wrap');w.insertAdjacentHTML('beforeend','<div class="pfoot"><div class="pcap">'+c.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="pmark" style="font-size:min('+(150/m.length).toFixed(1)+'vw,230px)">'+m+'</div></div>')});
  app.querySelectorAll('.pb h2').forEach(h=>h.innerHTML=h.innerHTML.replace(/<br>/g,' '));
  document.querySelectorAll('.lang a').forEach(a=>{a.classList.toggle('on',a.dataset.l===l);a.onclick=()=>render(a.dataset.l,(location.hash||'#home').slice(1));a.onkeydown=e=>{if(e.key==='Enter')a.onclick()}});
+ mkSection(app,l);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
  clearInterval(timer);
@@ -1130,7 +1131,6 @@ function render(l,t){
   timer=setInterval(()=>{n=(n+1)%20;show(Math.min(st.length,Math.floor(n/3)+1));tm.textContent=tm.dataset.p+' 00:'+String(n*3+4).padStart(2,'0')},1000);show(1)}
  try{localStorage.setItem('moviq-lang',l)}catch(e){}
  const ft=app.querySelector('footer .wrap');if(ft)ft.insertAdjacentHTML('beforeend','<span class="corp">'+({ko:'(주)엘시에스 · 인천 서구 북항단지로 91, 4층 · ted@moviqai.com',en:'LCS Co., Ltd. · 91 Bukhangdanji-ro, Seo-gu, Incheon, Korea · ted@moviqai.com',zh:'LCS Co., Ltd. · 韩国仁川广域市西区北港团地路 91 号 4 层 · ted@moviqai.com'})[l]+'</span>');
- mkSection(app,l);
  startFX();
  const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp();nio.disconnect()}}),{threshold:.3});const nm=app.querySelector('.nums');if(nm)nio.observe(nm);
  if(t&&t!=='home')setTimeout(()=>tab(t,false),60);else mark('home');
