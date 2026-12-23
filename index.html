@@ -378,6 +378,34 @@ section.cta{background:#070A18;color:#fff}footer{background:#070A18}
 .mkout .cap{color:#9BA3BF;margin-top:12px}.mknone{color:#AAB4FF;font-size:14px}
 @keyframes mkin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:900px){.mkg{grid-template-columns:1fr}.mkcols{grid-template-columns:1fr}}
+
+/* text-to-system v2 */
+.mkh2{margin-top:clamp(64px,8vw,112px);scroll-margin-top:96px}
+.mkidle{color:#9BA3BF;font-size:14.5px;line-height:1.6;max-width:360px;margin-top:6vh}
+.mkgo.pulse{animation:mkpulse 1.5s ease-in-out infinite}
+@keyframes mkpulse{0%,100%{box-shadow:0 0 0 0 rgba(68,83,245,.55)}50%{box-shadow:0 0 0 9px rgba(68,83,245,0)}}
+.mkprog{display:grid;gap:12px;margin-top:5vh;font-size:14.5px;color:#646f9c}
+.mkprog div{display:flex;align-items:center;gap:10px}.mkprog i{width:9px;height:9px;border-radius:50%;border:1px solid #3d47a0;flex:none}
+.mkprog .a{color:#F5F6FA}.mkprog .a i{border-color:#AAB4FF;border-top-color:transparent;animation:mkspin .7s linear infinite}
+.mkprog .d{color:#AAB4FF}.mkprog .d i{background:#AAB4FF;border-color:#AAB4FF}
+@keyframes mkspin{to{transform:rotate(360deg)}}
+.mksum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mknext{color:#fff;font-size:13.5px;text-decoration:underline;text-underline-offset:4px}
+.mkwhere{font-size:17px;font-weight:600;margin:6px 0 16px}
+.mkdiff{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.mkdiff>div{border:1px solid #262D4A;border-radius:3px;padding:12px}
+.mkdiff>.plus{border-color:#4453F5;background:rgba(68,83,245,.14)}
+.mkdiff>div>div:not(.mks){display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-top:1px solid #262D4A}
+.mkdiff>div>div:nth-child(2){border-top:0;margin-top:4px}
+.mkdiff span{color:#9BA3BF}.mkdiff b{font-weight:600;text-align:right}
+.mkchk{list-style:none;margin:8px 0 16px;padding:0;display:grid;gap:6px;font-size:13.5px}
+.mkchk li{opacity:0;animation:mkin .45s forwards;padding-left:22px;position:relative}
+.mkchk li::before{content:"✓";position:absolute;left:0;color:#7CE0A6;font-weight:700}
+.mkok{border:0;cursor:pointer;padding:11px 18px!important;font-size:14px!important}
+.mkdone{border:1px solid #7CE0A6;color:#7CE0A6;border-radius:3px;padding:11px 14px;font-size:14px;font-weight:600;animation:mkin .4s}
+.mklock{margin-top:22px;font-size:clamp(16px,1.5vw,20px);font-weight:600;max-width:820px}
+.mkcap{color:var(--mute)!important;margin-top:10px}
+@media(max-width:900px){.mkdiff{grid-template-columns:1fr}.mkidle,.mkprog{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body>
@@ -972,12 +1000,27 @@ function warehouse(cv,mode){
  return{stop(){ob.disconnect();cancelAnimationFrame(raf);removeEventListener('pointermove',mv);r.dispose()}}
 }
 const MK={
- ko:{eb:'TEXT TO SYSTEM',h2:'원하는 물류 시스템을 문장으로 적으면, 필요한 모듈이 조립됩니다.',sub:'업종과 하고 싶은 일을 평소 말투로 적어 보세요. moviq가 문장에서 업무를 읽어 모듈을 고르고, 메뉴와 화면 구성을 제안합니다.',ph:'예: 가구를 설치배송합니다. 창고 재고와 기사 배차, 해피콜까지 한 번에 관리하고 싶어요.',go:'시스템 만들기',ex:'예시 문장',res:'조립 결과',read:'문장에서 읽은 업무',menu:'생성된 메뉴',sum:(n)=>`${n}개 모듈 · 조립 1주 · 회사 규칙은 설정으로`,note:'예시 동작입니다. 실제 조립은 간단한 인터뷰로 업무를 확인한 뒤 진행합니다.',none:'문장에서 물류 업무를 찾지 못했습니다. 업종이나 하고 싶은 일을 조금 더 적어 주세요.',
-  pr:['가구를 설치배송합니다. 창고 재고와 기사 배차, 해피콜까지 한 번에 관리하고 싶어요.','3PL 창고를 운영합니다. 화주별 재고와 출고, 보관료 청구가 필요합니다.','포워딩 회사입니다. 선사별 운임을 비교해서 견적을 내고 부킹까지 이어지게 해 주세요.','온라인 쇼핑몰입니다. 주문을 모아서 택배로 출고하고 반품도 처리해야 합니다.']},
- en:{eb:'TEXT TO SYSTEM',h2:'Describe the logistics system you need in a sentence, and the modules assemble.',sub:'Write your business and what you want to do in plain words. moviq reads the work from the sentence, picks modules, and proposes menus and screens.',ph:'e.g. We deliver and install furniture. We want stock, driver dispatch and pre-visit calls in one place.',go:'Build the system',ex:'Sample prompts',res:'Assembly result',read:'Work read from your sentence',menu:'Generated menu',sum:(n)=>`${n} modules · assembled in 1 week · company rules by configuration`,note:'Illustrative demo. Actual assembly follows a short interview to confirm your operations.',none:'No logistics work found in that sentence. Add a little more about your business or what you want to do.',
-  pr:['We deliver and install furniture. We want stock, driver dispatch and pre-visit calls in one place.','We run a 3PL warehouse. We need stock by shipper, outbound and storage billing.','We are a freight forwarder. Compare carrier rates, quote, and carry it through to booking.','We are an online store. Collect orders, ship by parcel and handle returns.']},
- zh:{eb:'TEXT TO SYSTEM',h2:'用一句话写下想要的物流系统，所需模块就会组装起来。',sub:'用平常的话写下行业和想做的事。moviq 从句子里读出业务，挑选模块，并给出菜单和界面方案。',ph:'例：我们做家具送装，想把仓库库存、司机派车和预约电话放在一起管理。',go:'生成系统',ex:'示例句子',res:'组装结果',read:'从句子中读到的业务',menu:'生成的菜单',sum:(n)=>`${n} 个模块 · 1 周组装 · 公司规则通过配置完成`,note:'此为示例演示。实际组装在简短访谈确认业务后进行。',none:'没有从句子里读到物流业务，请再多写一点行业或想做的事。',
-  pr:['我们做家具送装，想把仓库库存、司机派车和预约电话放在一起管理。','我们运营 3PL 仓库，需要按货主管理库存、出库和仓储计费。','我们是货代公司，想比较船公司运价、报价并一直做到订舱。','我们是网店，需要汇总订单、快递出库并处理退货。']}
+ ko:{eb:'STEP 1 · TEXT TO SYSTEM',h2:'원하는 물류 시스템을 문장으로 적으면, 필요한 모듈이 조립됩니다.',sub:'업종과 하고 싶은 일을 평소 말투로 적어 보세요. moviq가 문장에서 업무를 읽어 모듈을 고르고, 메뉴와 화면 구성을 제안합니다.',ph:'예: 가구를 설치배송합니다. 창고 재고와 기사 배차, 해피콜까지 한 번에 관리하고 싶어요.',go:'시스템 만들기',ex:'예시 문장을 눌러 넣어 보세요',res:'조립 결과',idle:'문장을 적고 [시스템 만들기]를 누르면 여기에 조립 결과가 나타납니다.',st:['문장을 읽는 중','모듈을 고르는 중','메뉴를 구성하는 중'],read:'문장에서 읽은 업무',menu:'생성된 메뉴',sum:(n)=>`${n}개 모듈 · 조립 1주`,next:'다음: 회사 규칙을 말로 설정하기 ↓',note:'예시 동작입니다. 실제 조립은 간단한 인터뷰로 업무를 확인한 뒤 진행합니다.',none:'문장에서 물류 업무를 찾지 못했습니다. 업종이나 하고 싶은 일을 조금 더 적어 주세요.',
+  pr:['가구를 설치배송합니다. 창고 재고와 기사 배차, 해피콜까지 한 번에 관리하고 싶어요.','3PL 창고를 운영합니다. 화주별 재고와 출고, 보관료 청구가 필요합니다.','포워딩 회사입니다. 선사별 운임을 비교해서 견적을 내고 부킹까지 이어지게 해 주세요.','온라인 쇼핑몰입니다. 주문을 모아서 택배로 출고하고 반품도 처리해야 합니다.'],
+  eb2:'STEP 2 · PROMPT TO RULE',h22:'우리 회사만의 규칙도 말로 적으면, 설정으로 바뀝니다.',sub2:'개발 요청서를 쓰지 않습니다. 담당자가 규칙을 문장으로 적으면 moviq가 어느 설정을 어떻게 바꿀지 변경안을 만들고, 영향과 검증 결과를 보여 준 뒤 승인을 받습니다.',ph2:'예: 엘리베이터 없는 4층 이상은 사다리차 비용 5만 원을 추가하고 기사 정산에도 반영해 줘.',go2:'변경안 만들기',res2:'변경안',idle2:'규칙을 적고 [변경안 만들기]를 누르면, 바뀔 설정과 검증 결과가 여기에 나타납니다.',st2:['규칙을 해석하는 중','바꿀 설정을 찾는 중','기존 데이터로 검증하는 중'],where:'바뀌는 설정',cond:'조건',act:'동작',chk:'검증',ok:'승인하고 적용',done:'적용되었습니다. 다음 주문부터 이 규칙으로 처리됩니다.',lock:'재고 원장과 정산 계산식은 잠겨 있어, 말로 바꿔도 숫자가 어긋나지 않습니다.',none2:'이 예시에서는 아래 문장으로 체험해 볼 수 있습니다.',
+  rules:[['엘리베이터 없는 4층 이상은 사다리차 비용 5만 원을 추가하고 기사 정산에도 반영해 줘.','정산 요율표 · 부가 항목',[['엘리베이터','없음'],['층수','4층 이상']],[['양중비 추가','50,000원'],['기사 정산','자동 반영']],['기존 요율과 겹치지 않음','지난달 주문에 미리 적용해 금액 확인','정산 계산식 변경 없음']],
+   ['도착이 10분 이상 늦어질 것 같으면 고객에게 안내 문자를 준비하고, 기사가 승인하면 보내 줘.','고객 안내 · 지연 알림',[['도착 예정','약속보다 10분 이상 지연']],[['안내 문자','자동 작성'],['발송','기사 승인 후']],['문자 문구 미리보기 생성','승인 없이는 발송되지 않음','통화·문자 기록에 남음']],
+   ['A 고객사 주문은 김포 창고 재고에서만 출고하고, 재고가 모자라면 담당자에게 알려 줘.','출고 창고 · 소싱 규칙',[['고객사','A 고객사'],['출고 창고','김포 창고만']],[['재고 부족 시','담당자 알림'],['다른 창고 대체','하지 않음']],['다른 고객사 주문에 영향 없음','현재 재고로 출고 가능 여부 확인','재고 원장 변경 없음']],
+   ['토요일 배송은 기사 지급률을 10% 올려서 정산해 줘.','정산 요율표 · 가산',[['배송 요일','토요일']],[['기사 지급률','+10%'],['적용 시작','다음 달 1일']],['공휴일 가산과 중복 여부 확인','지난달 토요일 주문으로 금액 확인','마감된 달에는 적용되지 않음']]]},
+ en:{eb:'STEP 1 · TEXT TO SYSTEM',h2:'Describe the logistics system you need in a sentence, and the modules assemble.',sub:'Write your business and what you want to do in plain words. moviq reads the work from the sentence, picks modules, and proposes menus and screens.',ph:'e.g. We deliver and install furniture. We want stock, driver dispatch and pre-visit calls in one place.',go:'Build the system',ex:'Tap a sample sentence to fill it in',res:'Assembly result',idle:'Write a sentence and press [Build the system]. The assembly result appears here.',st:['Reading the sentence','Choosing modules','Laying out menus'],read:'Work read from your sentence',menu:'Generated menu',sum:(n)=>`${n} modules · assembled in 1 week`,next:'Next: set your company rules in words ↓',note:'Illustrative demo. Actual assembly follows a short interview to confirm your operations.',none:'No logistics work found in that sentence. Add a little more about your business or what you want to do.',
+  pr:['We deliver and install furniture. We want stock, driver dispatch and pre-visit calls in one place.','We run a 3PL warehouse. We need stock by shipper, outbound and storage billing.','We are a freight forwarder. Compare carrier rates, quote, and carry it through to booking.','We are an online store. Collect orders, ship by parcel and handle returns.'],
+  eb2:'STEP 2 · PROMPT TO RULE',h22:'Write your own company rules in words, and they become configuration.',sub2:'No development request forms. Your operator writes a rule as a sentence; moviq drafts which setting changes and how, shows the impact and checks, then waits for approval.',ph2:'e.g. For 4th floor and above with no elevator, add a 50,000 KRW ladder-truck fee and reflect it in driver settlement.',go2:'Draft the change',res2:'Proposed change',idle2:'Write a rule and press [Draft the change]. The setting to change and the checks appear here.',st2:['Interpreting the rule','Finding the setting to change','Checking against existing data'],where:'Setting changed',cond:'Condition',act:'Action',chk:'Checks',ok:'Approve and apply',done:'Applied. Orders from now on follow this rule.',lock:'The stock ledger and settlement formulas stay locked, so changing rules in words never breaks the numbers.',none2:'In this demo you can try the sentences below.',
+  rules:[['For 4th floor and above with no elevator, add a 50,000 KRW ladder-truck fee and reflect it in driver settlement.','Settlement rate card · extras',[['Elevator','None'],['Floor','4th and above']],[['Add lifting fee','50,000 KRW'],['Driver settlement','Reflected automatically']],['No overlap with existing rates','Amounts previewed on last month\'s orders','Settlement formula unchanged']],
+   ['If arrival looks more than 10 minutes late, prepare a notice to the customer and send it once the driver approves.','Customer notices · delay alert',[['Estimated arrival','10+ minutes past the appointment']],[['Notice text','Drafted automatically'],['Sending','After driver approval']],['Message preview generated','Nothing is sent without approval','Logged in call and message history']],
+   ['Ship Customer A\'s orders only from the Gimpo warehouse, and alert the manager if stock is short.','Shipping warehouse · sourcing rule',[['Customer','Customer A'],['Ship-from','Gimpo warehouse only']],[['When stock is short','Alert the manager'],['Substitute warehouse','Not allowed']],['No effect on other customers\' orders','Checked against current stock','Stock ledger unchanged']],
+   ['Pay drivers 10% more for Saturday deliveries.','Settlement rate card · surcharge',[['Delivery day','Saturday']],[['Driver pay rate','+10%'],['Effective from','1st of next month']],['Checked for overlap with holiday surcharge','Amounts previewed on last month\'s Saturday orders','Closed months are not affected']]]},
+ zh:{eb:'STEP 1 · TEXT TO SYSTEM',h2:'用一句话写下想要的物流系统，所需模块就会组装起来。',sub:'用平常的话写下行业和想做的事。moviq 从句子里读出业务，挑选模块，并给出菜单和界面方案。',ph:'例：我们做家具送装，想把仓库库存、司机派车和预约电话放在一起管理。',go:'生成系统',ex:'点击示例句子填入',res:'组装结果',idle:'写下句子并点击［生成系统］，组装结果会显示在这里。',st:['正在读取句子','正在挑选模块','正在编排菜单'],read:'从句子中读到的业务',menu:'生成的菜单',sum:(n)=>`${n} 个模块 · 1 周组装`,next:'下一步：用一句话设置公司规则 ↓',note:'此为示例演示。实际组装在简短访谈确认业务后进行。',none:'没有从句子里读到物流业务，请再多写一点行业或想做的事。',
+  pr:['我们做家具送装，想把仓库库存、司机派车和预约电话放在一起管理。','我们运营 3PL 仓库，需要按货主管理库存、出库和仓储计费。','我们是货代公司，想比较船公司运价、报价并一直做到订舱。','我们是网店，需要汇总订单、快递出库并处理退货。'],
+  eb2:'STEP 2 · PROMPT TO RULE',h22:'公司自己的规则，也只需用一句话写下，就会变成配置。',sub2:'不用写开发需求单。负责人用一句话写下规则，moviq 生成要改哪项配置、怎么改的变更方案，展示影响和校验结果，然后等待批准。',ph2:'例：没有电梯的 4 楼以上，加收 5 万韩元吊装费，并计入司机结算。',go2:'生成变更方案',res2:'变更方案',idle2:'写下规则并点击［生成变更方案］，要修改的配置和校验结果会显示在这里。',st2:['正在理解规则','正在查找要修改的配置','正在用现有数据校验'],where:'修改的配置',cond:'条件',act:'动作',chk:'校验',ok:'批准并应用',done:'已应用。之后的订单将按此规则处理。',lock:'库存台账和结算公式保持锁定，用一句话改规则也不会让数字出错。',none2:'本示例可用下面的句子体验。',
+  rules:[['没有电梯的 4 楼以上，加收 5 万韩元吊装费，并计入司机结算。','结算费率表 · 附加项',[['电梯','无'],['楼层','4 楼以上']],[['加收吊装费','50,000 韩元'],['司机结算','自动计入']],['与现有费率不冲突','已用上月订单预览金额','结算公式未改动']],
+   ['预计迟到 10 分钟以上时，准备好给客户的通知短信，司机批准后发送。','客户通知 · 延误提醒',[['预计到达','比约定晚 10 分钟以上']],[['通知短信','自动撰写'],['发送','司机批准后']],['已生成短信预览','未经批准不会发送','记录在通话和短信历史中']],
+   ['A 客户的订单只从金浦仓库出库，库存不足时通知负责人。','出库仓库 · 货源规则',[['客户','A 客户'],['出库仓库','仅金浦仓库']],[['库存不足时','通知负责人'],['改用其他仓库','不允许']],['不影响其他客户的订单','已按当前库存确认可否出库','库存台账未改动']],
+   ['周六配送的司机支付比例提高 10%。','结算费率表 · 加成',[['配送日','周六']],[['司机支付比例','+10%'],['生效日期','下月 1 日']],['已检查是否与节假日加成重复','已用上月周六订单预览金额','已结账月份不受影响']]]}
 };
 const MODS=[
  ['order',['주문 관리','Order management','订单管理'],/주문|쇼핑몰|판매|order|store|shop|订单|网店/i],
@@ -996,22 +1039,28 @@ const MODS=[
  ['book',['부킹','Booking','订舱'],/부킹|선적|포워딩|booking|forward|订舱|货代/i],
  ['app',['현장 작업자 앱','Field worker app','现场作业 App'],/앱|현장|작업자|기사|app|field|worker|driver|现场|司机/i]
 ];
+const RKEY=[/엘리베이터|사다리|층|양중|elevator|ladder|floor|电梯|楼|吊装/i,/지연|늦|문자|안내|late|delay|notice|迟到|延误|短信/i,/창고|출고|고객사|재고|warehouse|ship|customer|stock|仓库|出库|客户/i,/토요일|주말|지급률|가산|saturday|weekend|pay|周六|周末|比例/i];
 function mkSection(app,l){
- const t=MK[l]||MK.ko,li=l==='en'?1:l==='zh'?2:0;
+ const t=MK[l]||MK.ko,li=l==='en'?1:l==='zh'?2:0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const s=document.createElement('section');s.className='s mk';s.id='make';s.dataset.tab='home';
- s.innerHTML=`<div class="wrap"><div class="mkh rv"><span class="pill">${t.eb}</span><h2 class="serif">${t.h2}</h2><p class="sub">${t.sub}</p></div>
- <div class="mkg rv"><div class="mkin"><textarea rows="3" aria-label="${t.ph}" placeholder="${t.ph}"></textarea><div class="mkbar"><span class="mono">${t.ex}</span><button type="button" class="btn mkgo">${t.go} →</button></div><div class="mkex">${t.pr.map((p,i)=>`<button type="button" data-i="${i}">${p}</button>`).join('')}</div></div>
- <div class="mkout" aria-live="polite"><div class="mono mkl">${t.res}</div><div class="mkbody"></div><p class="cap">${t.note}</p></div></div></div>`;
- const ta=s.querySelector('textarea'),body=s.querySelector('.mkbody');let tm=0;
- const build=()=>{const v=ta.value.trim();if(!v){body.innerHTML='';return}const m=MODS.filter(x=>x[2].test(v));
-  if(!m.length){body.innerHTML=`<p class="mknone">${t.none}</p>`;return}
-  body.innerHTML=`<div class="mkcols"><div><div class="mono mks">${t.read}</div><div class="mkmods">${m.map((x,k)=>`<span style="animation-delay:${k*90}ms">${x[1][li]}</span>`).join('')}</div></div><div class="mkwin"><div class="bar"><i></i><i></i><i></i><span>moviq</span></div><div class="mkmenu"><div class="mono mks">${t.menu}</div>${m.map((x,k)=>`<b style="animation-delay:${300+k*90}ms">${x[1][li].replace(/\s*\(.*\)/,'')}</b>`).join('')}</div></div></div><div class="mksum">${t.sum(m.length)}</div>`};
- const type=(p)=>{clearInterval(tm);ta.value='';body.innerHTML='';let i=0;tm=setInterval(()=>{ta.value=p.slice(0,++i);if(i>=p.length){clearInterval(tm);build()}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:22)};
- s.querySelectorAll('.mkex button').forEach(b=>b.onclick=()=>type(t.pr[+b.dataset.i]));
- s.querySelector('.mkgo').onclick=()=>{clearInterval(tm);if(!ta.value.trim())type(t.pr[0]);else build()};
- ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();clearInterval(tm);build()}});
+ const box=(k,ph,ex,go,res,idle,list)=>`<div class="mkg rv" data-k="${k}"><div class="mkin"><textarea rows="3" aria-label="${ph}" placeholder="${ph}"></textarea><div class="mkbar"><span class="mono">${ex}</span><button type="button" class="btn mkgo">${go} →</button></div><div class="mkex">${list.map((p,i)=>`<button type="button" data-i="${i}">${p}</button>`).join('')}</div></div><div class="mkout" aria-live="polite"><div class="mono mkl">${res}</div><div class="mkbody"><p class="mkidle">${idle}</p></div></div></div>`;
+ s.innerHTML=`<div class="wrap"><div class="mkh rv"><span class="pill">${t.eb}</span><h2 class="serif">${t.h2}</h2><p class="sub">${t.sub}</p></div>${box(1,t.ph,t.ex,t.go,t.res,t.idle,t.pr)}
+ <div class="mkh mkh2 rv" id="rule"><span class="pill">${t.eb2}</span><h2 class="serif">${t.h22}</h2><p class="sub">${t.sub2}</p></div>${box(2,t.ph2,t.ex,t.go2,t.res2,t.idle2,t.rules.map(r=>r[0]))}<p class="mklock rv">${t.lock}</p><p class="cap mkcap">${t.note}</p></div>`;
+ const setup=(g,samples,steps,make,idle)=>{const ta=g.querySelector('textarea'),body=g.querySelector('.mkbody'),go=g.querySelector('.mkgo');let tm=0,tk=0;
+  const reset=()=>{clearTimeout(tk);body.innerHTML=`<p class="mkidle">${idle}</p>`;go.classList.toggle('pulse',!!ta.value.trim())};
+  const type=p=>{clearInterval(tm);ta.value='';reset();if(rm){ta.value=p;reset();return}let i=0;tm=setInterval(()=>{ta.value=p.slice(0,++i);if(i>=p.length){clearInterval(tm);reset()}},18)};
+  const run=()=>{clearInterval(tm);clearTimeout(tk);if(!ta.value.trim()){type(samples[0]);return}go.classList.remove('pulse');let k=0;const step=()=>{if(k<steps.length&&!rm){body.innerHTML=`<div class="mkprog">${steps.map((x,j)=>`<div class="${j<k?'d':j===k?'a':''}"><i></i>${x}</div>`).join('')}</div>`;k++;tk=setTimeout(step,520)}else body.innerHTML=make(ta.value.trim(),body)};step()};
+  g.querySelectorAll('.mkex button').forEach(b=>b.onclick=()=>type(samples[+b.dataset.i]));go.onclick=run;ta.addEventListener('input',reset);
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
+  let seen=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!seen){seen=true;o.disconnect();if(!ta.value)type(samples[0])}},{threshold:.4}).observe(g);return body};
+ const g1=s.querySelector('[data-k="1"]'),g2=s.querySelector('[data-k="2"]');
+ setup(g1,t.pr,t.st,v=>{const m=MODS.filter(x=>x[2].test(v));if(!m.length)return`<p class="mknone">${t.none}</p>`;
+  return`<div class="mkcols"><div><div class="mono mks">${t.read}</div><div class="mkmods">${m.map((x,k)=>`<span style="animation-delay:${k*90}ms">${x[1][li]}</span>`).join('')}</div></div><div class="mkwin"><div class="bar"><i></i><i></i><i></i><span>moviq</span></div><div class="mkmenu"><div class="mono mks">${t.menu}</div>${m.map((x,k)=>`<b style="animation-delay:${300+k*90}ms">${x[1][li].replace(/\s*\(.*\)/,'')}</b>`).join('')}</div></div></div><div class="mksum"><span>${t.sum(m.length)}</span><a href="#rule" class="mknext">${t.next}</a></div>`},t.idle);
+ const b2=setup(g2,t.rules.map(r=>r[0]),t.st2,v=>{let i=t.rules.findIndex(r=>r[0]===v);if(i<0)i=RKEY.findIndex(r=>r.test(v));if(i<0)return`<p class="mknone">${t.none2}</p>`;const r=t.rules[i];const rows=(a)=>a.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  return`<div class="mkrule"><div class="mono mks">${t.where}</div><div class="mkwhere">${r[1]}</div><div class="mkdiff"><div><div class="mono mks">${t.cond}</div>${rows(r[2])}</div><div class="plus"><div class="mono mks">${t.act}</div>${rows(r[3])}</div></div><div class="mono mks">${t.chk}</div><ul class="mkchk">${r[4].map((x,k)=>`<li style="animation-delay:${200+k*160}ms">${x}</li>`).join('')}</ul><button type="button" class="btn mkok">${t.ok}</button></div>`},t.idle2);
+ b2.addEventListener('click',e=>{const b=e.target.closest('.mkok');if(!b)return;b.outerHTML=`<div class="mkdone">${t.done}</div>`});
+ s.addEventListener('click',e=>{const a=e.target.closest('.mknext');if(!a)return;e.preventDefault();s.querySelector('#rule').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})});
  const tk=app.querySelector('.tick');(tk||app.firstElementChild).insertAdjacentElement('afterend',s);
- let done=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!done){done=true;o.disconnect();if(!ta.value)type(t.pr[0])}},{threshold:.35}).observe(s);
 }
 
 function startFX(){stopFX();document.querySelectorAll('canvas[data-fx]').forEach(cv=>{if(cv.closest('[hidden]'))return;const f=warehouse(cv,cv.dataset.fx);if(f)FX.push(f);else cv.classList.add('nofx')})}
